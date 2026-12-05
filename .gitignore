@@ -1,0 +1,14 @@
+# Датасет и всё, что из него получено, в git не кладём
+data/
+*.parquet
+*.npy
+*.csv
+*.zip
+stand/cache/
+stand/feats/
+
+# Окружение и мусор
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
