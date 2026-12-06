@@ -13,7 +13,7 @@
 | `test.parquet` | 200 000 строк для финального прогноза, метки у организаторов |
 | `item_embeddings.parquet` | Одна строка на `item_id` с векторами текста и фото |
 | `sample_submission.csv` | Шаблон ответа для `test` |
-| `val_predictions.csv`, `evaluate.py` | Пример прогнозов для `val` и расчёт ROC-AUC |
+| `val_predictions.csv` | Пример прогнозов для `val` |
 
 Разбиение по времени. В `train` вошли 19–20 октября 2026 года, в `val` — 21 октября до 16:00 по Москве, в `test` — оставшаяся часть дня. Каждый запрос и каждая сессия целиком относятся к одной выборке. Объявления и устройства могут встречаться в нескольких выборках.
 
@@ -45,7 +45,7 @@
 | `text_embedding` | 384 числа `float16`. `intfloat/multilingual-e5-small` кодирует заголовок и описание вместе    |
 | `image_embedding` | 512 чисел `float16`. Признаки одного фото из ResNet-18. При `has_image=False` вектор нулевой. |
 
-Пример для одного показа. Он читает одну строку и запрашивает векторы только для её товаров.
+Пример для одного показа. Запустите его из папки `data/`, чтобы прочитать одну строку и получить векторы ее товаров.
 
 ```python
 import pandas as pd
@@ -66,6 +66,6 @@ viewed = vectors.loc[history_ids]        # в порядке просмотро�
 
 ## Оценка
 
-Из папки датасета выполните `python -m pip install pandas pyarrow scikit-learn`, затем `python evaluate.py`. Пример с постоянным прогнозом даёт **0.5**. Для проверки модели запишите в `val_predictions.csv` колонки `row_id,click_probability` и одну вероятность на каждый `row_id` из `val`.
+Установите зависимости командой `python -m pip install -r requirements.txt` из корня проекта, затем запустите `python src/evaluate.py`. [Скрипт](../src/evaluate.py) читает `data/val_predictions.csv` и `data/val.parquet`. Пример с постоянным прогнозом даёт **0.5**. Для проверки модели запишите в `data/val_predictions.csv` колонки `row_id,click_probability` и одну вероятность на каждый `row_id` из `val`.
 
 Единственная метрика — **ROC-AUC по всем строкам**. Для финальной оценки заполните `sample_submission.csv` вероятностями клика для соответствующих строк `test`.

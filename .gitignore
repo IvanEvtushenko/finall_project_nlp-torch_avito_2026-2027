@@ -1,10 +1,12 @@
 # Данные и кеш экспериментов
+/data/*
+!/data/.gitkeep
 *.parquet
 *.npy
 *.csv
 *.zip
-stand/cache/
-stand/feats/
+scratch/cache/
+scratch/feats/
 
 # Окружение и мусор
 .venv/

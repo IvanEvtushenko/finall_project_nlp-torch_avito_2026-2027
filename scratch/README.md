@@ -1,13 +1,13 @@
-# Стенд для проверки признаков
+# Черновые эксперименты
 
-Отвечает на один вопрос: сколько AUC добавляет новый признак к базовым наборам, если мерить так же, как будет на test.
+Здесь лежат скрипты первой разведки, [заметки по данным](findings.md) и стенд, на котором проверяем, сколько AUC добавляют новые признаки.
 
 ## Запуск
 
 ```bash
-pip install -r stand/requirements.txt
-python stand/build_cache.py /путь/к/папке/с/parquet   # около 40 секунд, пишет в stand/cache/
-python stand/build_baseline.py                         # 18 фитов, несколько минут; с --null ещё замер шума
+python -m pip install -r requirements.txt
+python scratch/build_cache.py data  # около 40 секунд, пишет в scratch/cache/
+python scratch/build_baseline.py    # 18 фитов, несколько минут; с --null ещё замер шума
 ```
 
 Датасет и кеш в git не попадают, см. `.gitignore`. Проверено на Python 3.12.
@@ -48,7 +48,7 @@ AUC базы (HistGradientBoosting из sklearn, 500 деревьев, шаг 0.
 
 ```python
 import sys
-sys.path.insert(0, "stand")
+sys.path.insert(0, "scratch")
 import pandas as pd
 import lab
 
@@ -74,8 +74,8 @@ lab.save_features("ключ", extra, lookahead_cols=[...], note="что это")
 
 ## Папка recon
 
-Черновые скрипты первой разведки, из них взяты цифры в `docs/findings.md`. Запуск: `python stand/recon/<скрипт>.py /путь/к/папке/с/parquet`.
+Черновые скрипты первой разведки, из них взяты цифры в [findings.md](findings.md). Запуск из корня проекта через `python scratch/recon/<скрипт>.py data`.
 
 ## Папка checks
 
-Замеры на стенде, из которых взяты цифры раздела «Что уже проверено» в `docs/findings.md`: `val_morning.py` (утро val в статистиках и в обучении) и `embeddings.py` (эмбеддинги в бустинге; нужен torch). Запуск без аргументов, кеш стенда должен быть собран.
+Результаты этих проверок записаны в [findings.md](findings.md). `val_morning.py` проверяет вклад ранней части `val` в статистики и обучение, а `embeddings.py` проверяет вклад эмбеддингов в бустинг и требует `torch`. Соберите кеш и запустите нужный скрипт из `scratch/checks/` без аргументов.
