@@ -62,7 +62,7 @@ def add_timeline_features(rows):
     return pair_count_end
 
 
-def label_availability(rows, pair_count_end):
+def label_availability(rows, pair_count_end=None):
     sessions = rows.groupby(['user_code', 'session_code'], sort=False).time_minute.agg(['min', 'max']).reset_index()
     sessions = sessions.sort_values(['user_code', 'min', 'max'], kind='stable')
     sessions['next_session'] = sessions.groupby('user_code', sort=False)['min'].shift(-1)
@@ -70,7 +70,8 @@ def label_availability(rows, pair_count_end):
     labeled = rows.loc[rows.clicked.notna(), [
         'user_code', 'item_code', 'session_code', 'category_code', 'brand_code', 'time_minute', 'clicked', 'split',
     ]].copy()
-    labeled['pair_count_end'] = pair_count_end[labeled.index]
+    if pair_count_end is not None:
+        labeled['pair_count_end'] = pair_count_end[labeled.index]
     official = labeled.split.map({'train': BLOCK_EDGES[4] - 1, 'val': BLOCK_EDGES[5] - 1}).to_numpy(dtype='int32')
     if overlaps:
         labeled['available_minute'] = official

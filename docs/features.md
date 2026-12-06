@@ -18,6 +18,8 @@
 - `hour`, `history_count` — час запроса по Москве и длина выданной истории
 - `category`, `subcategory`, `brand`, `color`, `size`, `shoe_size`, `material`, `materials`, `condition`, `condition_clothing`, `condition_furniture`, `audience`, `availability`, `season`, `product_type`, `product_kind`, `clothing_kind`, `listing_kind`, `sale_kind`, `shoe_kind_women`, `shoe_kind_men`, `bag_kind`, `lighting_kind` — категориальные атрибуты из строки показа
 
+В экспериментах CatBoost `item_id` также можно передать как категорию текущего объявления. Для эмбеддингов бустинг использует готовые скалярные оценки из разделов ниже. Исходные векторы остаются в Parquet
+
 ## Показы, клики и история
 
 - `{user,item,user_item,session,user_category}_prior_show_count` — число предыдущих показов по соответствующему ключу
