@@ -1,0 +1,15 @@
+fold,variant,auc,origin
+T3,stand_B_original,0.6726079142547119,stand_audit.T3.cases.original
+T3,stand_B_strict,0.6610659474718117,stand_audit.T3.cases.strict_earlier_minutes
+T3,stand_B_without_order,0.6582001623026607,stand_audit.T3.cases.without_request_order
+V,stand_B_original,0.6795711044073803,stand_audit.V.cases.original
+V,stand_B_strict,0.6632907316276058,stand_audit.V.cases.strict_earlier_minutes
+V,stand_B_without_order,0.663318678902275,stand_audit.V.cases.without_request_order
+T3,catboost_selected,0.6545323739195397,final.auc_evening_check
+V,catboost_selected,0.6590512162789521,final.auc_val
+T3,tabular_tuned,0.6540750817161646,comparisons.similarity.tabular
+T3,history_all,0.65432426958209,comparisons.similarity.history_all
+T3,history_category,0.6520409747772948,comparisons.similarity.history_category
+T3,no_click_category,0.6536799109453449,comparisons.similarity.no_click_category
+T3,als_snapshot,0.6545323739195397,comparisons.als.als_plain_updated_items_updated_users_snapshot
+T3,als_runtime,0.653972510490667,comparisons.als.als_plain_updated_items_updated_users_runtime
