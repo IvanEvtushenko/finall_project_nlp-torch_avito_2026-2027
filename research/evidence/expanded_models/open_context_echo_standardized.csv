@@ -1,0 +1,13 @@
+fold,feature,threshold,higher,rows,strata,standardized_ctr
+T3,item_past_share_same_min_pair,0.025,False,124492,290,0.07945385852041023
+T3,item_past_share_same_min_pair,0.025,True,56253,290,0.10567782368817703
+T3,item_past_share_quick,0.025,False,105401,219,0.08126386275236346
+T3,item_past_share_quick,0.025,True,41950,219,0.11804144335530291
+T3,item_past_share_single,0.8,False,31280,209,0.09768147805896324
+T3,item_past_share_single,0.8,True,98699,209,0.08446694793490293
+V,item_past_share_same_min_pair,0.025,False,91926,444,0.08023393552387505
+V,item_past_share_same_min_pair,0.025,True,41225,444,0.10783018865949053
+V,item_past_share_quick,0.025,False,82095,331,0.0813854963655113
+V,item_past_share_quick,0.025,True,30664,331,0.12472688522573225
+V,item_past_share_single,0.8,False,23969,303,0.10651598178280844
+V,item_past_share_single,0.8,True,73044,303,0.08827757039547501

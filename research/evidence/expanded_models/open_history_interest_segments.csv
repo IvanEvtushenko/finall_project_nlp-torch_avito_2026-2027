@@ -1,0 +1,13 @@
+fold,among,signal,present,rows,clicks,ctr,base_mean
+T3,nonempty_history,at_least_two_other_category_items,False,46745,4927,0.1054016472349984,0.0980726826762
+T3,nonempty_history,at_least_two_other_category_items,True,50645,6824,0.13474183038799487,0.12629167277043032
+T3,nonempty_history,other_category_views_on_two_days,False,56496,6216,0.11002548853016143,0.10059951984033635
+T3,nonempty_history,other_category_views_on_two_days,True,40894,5535,0.13534992908495133,0.12952948711932724
+T3,nonempty_history,edge_to_a_different_viewed_item,False,74555,8640,0.1158875997585675,0.11032549371949893
+T3,nonempty_history,edge_to_a_different_viewed_item,True,22835,3111,0.136238230786074,0.12065391438143942
+V,nonempty_history,at_least_two_other_category_items,False,34674,3736,0.10774643825344639,0.08760491211565884
+V,nonempty_history,at_least_two_other_category_items,True,35953,4766,0.13256195588685227,0.11592132483028851
+V,nonempty_history,other_category_views_on_two_days,False,41243,4577,0.11097640811774119,0.09013558028287857
+V,nonempty_history,other_category_views_on_two_days,True,29384,3925,0.13357609583446775,0.11869964527344665
+V,nonempty_history,edge_to_a_different_viewed_item,False,54734,6407,0.11705703950012789,0.09980086990929588
+V,nonempty_history,edge_to_a_different_viewed_item,True,15893,2095,0.13181903982885548,0.10966030961469307
