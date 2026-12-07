@@ -1,0 +1,4 @@
+split,users,users_with_history,history_events_unique_users,rows_with_history,median_session_rows,rows_with_prior_session,clickers_without_history
+test,121700,0.2761873459326212,141637,0.364775,1.0,0.29271,
+train,534835,0.23992072321370142,453394,0.38604915261664635,1.0,0.268267668155038,45305.0
+val,126406,0.27365789598595003,144036,0.353135,1.0,0.250085,9647.0

@@ -1,0 +1,7 @@
+n_group,case,pairs,rows,clicks,same_request
+2,all,2,4,4.0,0
+2,one,11573,23146,11573.0,0
+2,zero,200,400,0.0,0
+3,one,1,3,1.0,0
+3,zero,6,18,0.0,0
+4,zero,1,4,0.0,0

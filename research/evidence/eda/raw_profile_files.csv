@@ -1,0 +1,5 @@
+file,rows,columns,size_bytes,label_present
+train.parquet,1072537,41,150861292,True
+val.parquet,200000,41,26631127,True
+test.parquet,200000,40,27025230,False
+item_embeddings.parquet,140823,3,225476544,False

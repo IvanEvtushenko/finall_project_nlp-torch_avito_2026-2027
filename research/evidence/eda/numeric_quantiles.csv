@@ -1,0 +1,16 @@
+split,column,valid,min,p01,median,p99,max,negative
+train,price,1072537,0.0,97.0,3066.0,92555.0,15354564.0,0
+train,image_count,1072537,1.0,1.0,6.0,10.0,10.0,0
+train,seller_rating,1031114,0.0,3.0,5.0,5.0,5.0,0
+train,seller_reviews,1032529,0.0,0.0,90.0,6330.0,13600.0,0
+train,history_count,1072537,0.0,0.0,0.0,30.0,30.0,0
+val,price,200000,0.0,54.0,2891.0,92555.0,4944030.0,0
+val,image_count,200000,1.0,1.0,6.0,10.0,10.0,0
+val,seller_rating,191542,0.0,3.0,5.0,5.0,5.0,0
+val,seller_reviews,191841,0.0,0.0,90.0,6330.0,13600.0,0
+val,history_count,200000,0.0,0.0,0.0,30.0,30.0,0
+test,price,200000,0.0,101.0,2990.0,43253.0,2603331.0,0
+test,image_count,200000,1.0,1.0,6.0,10.0,10.0,0
+test,seller_rating,191921,0.0,3.0,5.0,5.0,5.0,0
+test,seller_reviews,192191,0.0,0.0,90.0,6860.0,13600.0,0
+test,history_count,200000,0.0,0.0,0.0,30.0,30.0,0

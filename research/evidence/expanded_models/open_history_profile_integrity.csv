@@ -1,0 +1,4 @@
+split,rows,rows_with_previous_device,different_order_same_set,different_item_set,cumulative_devices
+train,1072537,537702,0,0,534835
+val,200000,122783,0,0,612052
+test,200000,128151,0,0,683901
