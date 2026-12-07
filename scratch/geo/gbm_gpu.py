@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-OUT = Path(__file__).resolve().parent / "out"
+OUT = Path(os.environ.get("GEO_OUT", Path(__file__).resolve().parent / "out"))   # как в geo.py
 SEEDS = (0, 1, 2)
 DROP = ["lab_hours", "lab_prior"]
 XGB = dict(objective="binary:logistic", eval_metric="auc", tree_method="hist", device="cuda", eta=0.03, max_depth=7,

@@ -25,7 +25,7 @@ from sklearn.metrics import roc_auc_score
 torch.set_num_threads(3)
 pa.set_cpu_count(3)
 torch.backends.cuda.matmul.allow_tf32 = True
-OUT = Path(__file__).resolve().parent / "out"
+OUT = Path(os.environ.get("GEO_OUT", Path(__file__).resolve().parent / "out"))   # как в geo.py
 DEV = "cuda"
 T0 = time.time()
 

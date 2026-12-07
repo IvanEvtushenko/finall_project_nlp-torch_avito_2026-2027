@@ -4,6 +4,7 @@
 Обучающие строки у всех фолдов одни и те же (только train), поэтому модель учится один раз на сид и оценивает
 V8, V и TEST. Число деревьев фиксировано; кривая AUC по V8 и V печатается только для справки.
 """
+import os
 import sys
 import time
 from pathlib import Path
@@ -13,7 +14,7 @@ import pandas as pd
 from catboost import CatBoostClassifier, Pool
 from sklearn.metrics import roc_auc_score
 
-OUT = Path(__file__).resolve().parent / "out"
+OUT = Path(os.environ.get("GEO_OUT", Path(__file__).resolve().parent / "out"))   # как в geo.py
 SEEDS = (0, 1)
 ROUNDS = 600
 PARAMS = dict(learning_rate=0.05, depth=7, l2_leaf_reg=30.0, border_count=128, rsm=0.4, thread_count=12, verbose=0)

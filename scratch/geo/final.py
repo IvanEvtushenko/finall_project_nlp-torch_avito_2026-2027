@@ -33,6 +33,8 @@ import teacher
 #   g2    — метки val не используются нигде, кроме выбора модели: граница меток у test = конец train, отставание 16–24 ч;
 #   g2mix — как g2, но обучающие строки идут с отставанием 0–8, 8–16 и 16–24 ч (признак t_from_b0 говорит модели, какое);
 #   g3    — как g2, но доли кликов объявления у обучающих строк считаются «вне фолда» по всему train (см. g3_blocks).
+#   g2f   — как g2, но обучающие строки — весь train после первых 8 часов со свежими метками (отставание 0–8 ч);
+#           у проверочных строк и test метки те же, что в g2. Обучающих строк 996 тыс. вместо 541 тыс.
 # Блок = (начало, конец, граница известных меток). Обучающие строки во всех вариантах только из train.
 GEOM = os.environ.get("GEO_GEOM", "g2")
 END = 2880
@@ -55,7 +57,7 @@ if GEOM == "g3":   # граница меток проверочного блок
     run.FOLDS = {f: b + (b[2],) for f, b in run.FOLDS.items()}
     TRAIN = {f: g3_blocks(b[2]) for f, b in run.FOLDS.items()}
 else:
-    TRAIN_BLOCKS = {"g1": G0, "g2": G16, "g2mix": G0 + G8 + G16}[GEOM]
+    TRAIN_BLOCKS = {"g1": G0, "g2": G16, "g2mix": G0 + G8 + G16, "g2f": G0}[GEOM]
     TRAIN = {fold: TRAIN_BLOCKS for fold in run.FOLDS}
 SEEDS = (0, 1, 2)
 DROP = ["lab_hours", "lab_prior"]   # зависят от номера блока, в test выходят за диапазон обучения
@@ -110,6 +112,20 @@ def fit_cat(Xtr, ytr, Xte, yte, rounds, seed, params, cats):
     return m.predict_proba(pool)[:, 1], curve
 
 
+def team_feats():
+    """Инженерные входы широкого CatBoost команды (research/), которые считаются только по показам из более ранних минут
+    и выданной истории: 109 колонок с приставкой tm_. Входы по меткам и входы с размером запроса сюда не входят.
+    Таблица выгружена по row_id скриптом export_strict_features.py из пересчёта конвейера команды; путь — GEO_TEAM."""
+    src = Path(os.environ.get("GEO_TEAM", Path(__file__).resolve().parents[3] / "final_project_team_strict/strict_compare"))
+    names = json.loads((src / "strict_features.json").read_text())
+    cols = [c for c in names["label_free"] if c not in ("tm_context_ctr_item_state", "tm_context_n_item_state")]
+    raw = pd.read_parquet(geo.CACHE / "raw.parquet", columns=["rid", "row_id"])
+    f = raw.merge(pd.read_parquet(src / "strict_features.parquet", columns=["row_id"] + cols), on="row_id", how="left",
+                  validate="one_to_one")
+    assert len(f) == len(raw)
+    return f.drop(columns="row_id").set_index("rid").sort_index()
+
+
 def main():
     tag, use, models = sys.argv[1], sys.argv[2].split(","), sys.argv[3].split(",")
     folds = sys.argv[4].split(",") if len(sys.argv) > 4 and not sys.argv[4].startswith("--") else ["V", "V8", "TEST"]
@@ -138,6 +154,8 @@ def main():
         bf.append(feats5.cluster_feats)
     if "E" in use:   # главные компоненты векторов кандидата
         D.add("E", feats5.content_pca(D.a))
+    if "TM" in use:  # входы команды из research/, разрешённые правилами и не зависящие от меток (см. team_feats)
+        D.add("TM", team_feats())
     cats = [c for c in D.A if c.endswith("_code")]
     raw = pd.read_parquet(geo.CACHE / "raw.parquet", columns=["rid", "row_id"]).set_index("rid").row_id
     report = {}
