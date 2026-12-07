@@ -1,0 +1,10 @@
+# Прежний вариант (тег s4, бывший GEO_GEOM=g2): три обучающих блока с отставанием меток 16–24 ч, как у test,
+# без признаков команды. Остальное — из strict.yaml.
+base: strict.yaml
+tag: s4
+paths: {work: data/strict/s4, team: null, submission: results/submission_strict_s4.csv, results: results/strict_s4.json}
+families: [A, S, L, H, G, C]
+train_blocks:
+  - [1440, 1920, 480]
+  - [1920, 2400, 960]
+  - [2400, 2880, 1440]
