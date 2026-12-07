@@ -1,0 +1,4 @@
+w=5 1440_1920_c480 n_tr=52857 n_ho=13187 auc_teacher=0.75684 auc_flag=0.58448
+w=5 1920_2400_c960 n_tr=191547 n_ho=48386 auc_teacher=0.74888 auc_flag=0.57776
+w=5 2400_2880_c1440 n_tr=421566 n_ho=105549 auc_teacher=0.75738 auc_flag=0.58519
+w=5 3360_3840_c2400 n_tr=640395 n_ho=159952 auc_teacher=0.76064 auc_flag=0.58583
