@@ -7,7 +7,8 @@ H (выданная история), G (граф совместных просм
 Устаревшие семейства final.py (T, T2, T30, TB, R, ctx, K, E, GEO_DROP_DRIFT) не перенесены.
 
 Обучающие блоки одни и те же для всех окон (в final.py TRAIN[fold] совпадал для всех фолдов), поэтому обучающая
-матрица одна: mat_train.parquet; окна — mat_<окно>_eval.parquet (колонки y, rid, row_id в конце).
+матрица одна: mat_train.parquet; окна — mat_<окно>_eval.parquet (колонки y, rid, row_id в конце). Папку задаёт
+pipeline.py: paths.stages/matrices/<ключ>.
 """
 import json
 from pathlib import Path
@@ -17,16 +18,24 @@ import pandas as pd
 from . import feats2, feats3, feats8, geo, run
 
 
+def team_columns(table_cols):
+    """Колонки tm_* без меток по описи src/strict/team/inputs_strict.csv: вход оставлен (kept) и в пометке причины
+    нет «в» (счётчики по меткам). Две колонки контекста состояния объявления помечены там как зависящие от меток."""
+    inp = pd.read_csv(Path(__file__).resolve().parent / "team" / "inputs_strict.csv")
+    letters = inp.reason.str.extract(r"^\(([а-г,]+)\)")[0].fillna("")
+    label_free = set(inp.input[inp.kept.astype(bool) & ~letters.str.contains("в")])
+    return [c for c in table_cols if c.startswith("tm_") and c[3:] in label_free]
+
+
 def team_feats(team_dir):
     """Инженерные входы широкого CatBoost команды (research/), которые считаются только по показам из более ранних минут
     и выданной истории: 109 колонок с приставкой tm_. Входы по меткам и входы с размером запроса сюда не входят.
-    Таблица выгружена по row_id скриптом export_strict_features.py из пересчёта конвейера команды; путь — paths.team."""
-    src = Path(team_dir)
-    names = json.loads((src / "strict_features.json").read_text())
-    cols = [c for c in names["label_free"] if c not in ("tm_context_ctr_item_state", "tm_context_n_item_state")]
+    Таблица — готовая (team.mode: table) или собранная их кодом (team.mode: build, этап team), см. src/strict/team."""
+    import pyarrow.parquet as pq
+    src = Path(team_dir) / "strict_features.parquet"
+    cols = team_columns(pq.ParquetFile(src).schema_arrow.names)
     raw = pd.read_parquet(geo.CACHE / "raw.parquet", columns=["rid", "row_id"])
-    f = raw.merge(pd.read_parquet(src / "strict_features.parquet", columns=["row_id"] + cols), on="row_id", how="left",
-                  validate="one_to_one")
+    f = raw.merge(pd.read_parquet(src, columns=["row_id"] + cols), on="row_id", how="left", validate="one_to_one")
     assert len(f) == len(raw)
     return f.drop(columns="row_id").set_index("rid").sort_index()
 
@@ -61,9 +70,8 @@ def stand_matrices(D, cfg, window, block_feats=(), static=None, base=("A", "S", 
 
 def build(cfg, work):
     """Собрать матрицы по конфигу и записать в work. Возвращает {окно: число строк} и размер обучающей матрицы."""
+    from .pipeline import team_dir
     use = cfg["families"]
-    if "TM" in use and not cfg["paths"].get("team"):
-        raise ValueError("семейство TM требует paths.team (папка со strict_features.parquet и .json)")
     D = run.Data()
     if "H" in use:
         D.add("H", feats2.history_feats(D.a))
@@ -73,7 +81,7 @@ def build(cfg, work):
     if "C" in use:   # прогноз доли кликов объявления по его векторам и атрибутам (цель на уровне объявления)
         bf.append(feats8.content_feats)
     if "TM" in use:  # входы команды из research/, разрешённые правилами и не зависящие от меток (см. team_feats)
-        D.add("TM", team_feats(cfg["paths"]["team"]))
+        D.add("TM", team_feats(team_dir(cfg)))
     raw = pd.read_parquet(geo.CACHE / "raw.parquet", columns=["rid", "row_id"]).set_index("rid").row_id
     drop = cfg["drop"]
     blocks = [tuple(b) for b in cfg["train_blocks"]]

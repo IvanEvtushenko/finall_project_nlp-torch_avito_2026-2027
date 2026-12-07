@@ -20,15 +20,17 @@ def rk(x):
     return rankdata(x) / len(x)
 
 
-def ours(work, names, fold):
+def ours(dirs, fold):
     parts = []
-    for n in names:
-        parts.append(pd.read_parquet(work / f"pred_{n}_{fold}.parquet").set_index("row_id").p.rename(n))
+    for n, d in dirs.items():
+        parts.append(pd.read_parquet(Path(d) / f"pred_{fold}.parquet").set_index("row_id").p.rename(n))
     return pd.concat(parts, axis=1)
 
 
-def blend(work, names, windows, raw_dir, submission):
-    """AUC моделей и смеси на окнах с метками; файл прогноза по окну TEST. Возвращает {окно: {модель: AUC}}."""
+def blend(dirs, windows, raw_dir, submission):
+    """dirs: {модель: папка этапа с pred_<окно>.parquet}. AUC моделей и смеси на окнах с метками; файл прогноза по
+    окну TEST. Возвращает {окно: {модель: AUC}}."""
+    names = list(dirs)
     lab = pd.read_parquet(geo.CACHE / "labels.parquet").set_index("rid").clicked
     raw = pd.read_parquet(geo.CACHE / "raw.parquet", columns=["rid", "row_id"])
     y = raw.assign(y=lab.reindex(raw.rid).values).set_index("row_id").y
@@ -36,7 +38,7 @@ def blend(work, names, windows, raw_dir, submission):
     for fold in windows:
         if fold == "TEST":
             continue
-        o = ours(work, names, fold)
+        o = ours(dirs, fold)
         yy = y.reindex(o.index).values
         res[fold] = {"n": int(len(o))}
         print(f"--- {fold}: n = {len(o)}")
@@ -46,7 +48,7 @@ def blend(work, names, windows, raw_dir, submission):
         res[fold]["blend"] = float(roc_auc_score(yy, np.mean([rk(o[n].values) for n in names], axis=0)))
         print(f"  {'среднее рангов':16s} AUC {res[fold]['blend']:.5f}", flush=True)
 
-    o = ours(work, names, "TEST")
+    o = ours(dirs, "TEST")
     sample = pd.read_csv(Path(raw_dir) / "sample_submission.csv")
     o = o.reindex(sample.row_id)
     assert o.notna().all().all() and len(o) == len(sample)

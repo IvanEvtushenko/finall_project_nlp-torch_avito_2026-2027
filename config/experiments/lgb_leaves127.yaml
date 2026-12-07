@@ -1,0 +1,10 @@
+# Пример эксперимента: LightGBM с 127 листьями вместо 63, всё остальное как в итоговом варианте.
+# Матрицы, сеть, XGBoost и CatBoost берутся готовыми из прогона strict.yaml; заново считаются только lgb и смесь.
+base: ../strict.yaml
+tag: exp_lgb_leaves127
+hypothesis: LightGBM с вдвое большим числом листьев лучше на V8
+compare_to: s6                           # base_auc в реестре — тот же LightGBM и смесь варианта s6
+models:
+  lgb:
+    params: {num_leaves: 127}
+audit: {checks: [mats]}                  # обрезка ленты та же, что у strict.yaml

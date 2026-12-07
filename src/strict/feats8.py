@@ -7,7 +7,8 @@
 
 Правила: метки только до cut блока и только из сессий, закончившихся до cut; главные компоненты векторов
 считаются по объявлениям, показанным в train; строки той же минуты не используются.
-Перенесено из scratch/geo/feats8.py без изменения логики; варианты content_feats2/3 в итог не входят и не перенесены.
+Перенесено из scratch/geo/feats8.py; варианты content_feats2/3 в итог не входят и не перенесены.
+Отличие от scratch/geo: конец сессии для доступности меток берётся по строкам до начала блока (geo.ended_before).
 Число потоков PARAMS["num_threads"] выставляет pipeline.configure.
 """
 import lightgbm as lgb
@@ -57,7 +58,7 @@ def content_feats(D, blocks, rounds=300):
             parts.append(pd.read_parquet(path).set_index("rid"))
             continue
         rows = np.flatnonzero((t_all >= b0) & (t_all < b1))
-        elig = a.y.notna().values & (t_all < cut) & (a.s_end.values < cut)
+        elig = a.y.notna().values & (t_all < cut) & geo.ended_before(a, cut, b0)
         ii = a.i.values[elig]
         n = np.bincount(ii, minlength=n_items).astype(np.float64)
         c = np.bincount(ii, weights=a.y.values[elig].astype(np.float64), minlength=n_items)

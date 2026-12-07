@@ -88,6 +88,13 @@ class Audit:
         n_tr = 2 if n_rows >= 8 else 0
         take = {"test": (n_rows - n_tr + 1) // 2, "val": (n_rows - n_tr) // 2, "train": n_tr}
         picked = [(k, int(x)) for k, m in take.items() for x in rng.choice(pools[k], m, replace=False)]
+        # по каждому обучающему блоку: per_block строк, из них две с первых 10 минут блока (там будущее сессий ближе всего)
+        per_block = self.cfg["audit"].get("trunc_per_block", 0)
+        for b0, b1, _ in self.train if per_block else []:
+            for lo, hi, m in ((b0, b0 + 10, min(2, per_block)), (b0 + 10, b1, per_block - min(2, per_block))):
+                pool = np.flatnonzero(base & same_min_u & (t >= lo) & (t < hi))
+                pool = pool if len(pool) >= m else np.flatnonzero((t >= lo) & (t < hi))
+                picked += [(f"b{b0}", int(x)) for x in rng.choice(pool, m, replace=False)] if m else []
         S_cols = [c for c in S_full.columns if not c.startswith("req_")]       # колонки, которые идут в модель
         rows, tot, full = [], 0, {}
         for part, x in picked:
@@ -116,7 +123,7 @@ class Audit:
             dL = ndiff(fr["L"].loc[[x]].to_numpy(), tr["L"].loc[[j]].to_numpy())
             dG = ndiff(fr["G"].loc[[x]].to_numpy(), tr["G"].loc[[j]].to_numpy())
             same = int(((t == c) & (a.u.values == a.u.values[x])).sum() - 1)
-            geo.log(f"trunc {part:5s} rid {x} минута {c} блок {block}: убрано строк той же минуты у устройства {same}, "
+            geo.log(f"trunc {part:6s} rid {x} минута {c} блок {block}: убрано строк той же минуты у устройства {same}, "
                     f"всего строк минуты {int((t == c).sum()) - 1}, позже {int((t > c).sum())}")
             n = report("S", S_cols, dS) + report("L", list(fr["L"].columns), dL) + report("G", list(fr["G"].columns), dG)
             tot += n

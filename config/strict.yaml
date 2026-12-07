@@ -4,19 +4,24 @@
 tag: s6
 
 paths:                                   # относительные пути — от корня репозитория
-  raw: data/raw                             # parquet организаторов и sample_submission.csv
+  raw: data/raw                          # parquet организаторов и sample_submission.csv
   cache: data/strict/cache               # кеш стенда; этап cache строит его, если нет meta.json
-  feats: data/strict/feats               # кеш признаков по блокам; общий для всех вариантов (зависит только от блока)
-  work: data/strict/s6                   # матрицы, прогнозы и логи моделей этого варианта
-  team: data/strict                      # папка со strict_features.parquet и .json (признаки команды); null — их нет
-  submission: results/submission_strict_s6.csv
-  results: results/strict_s6.json        # AUC по моделям и окнам, размеры матриц, проверки правил, время этапов
+  feats: data/strict/feats               # кеш признаков по блокам (подпапка — версия логики); общий для всех вариантов
+  stages: data/strict/stages             # готовые этапы: <этап>/<ключ настроек>/, переиспользуются всеми конфигами
+  team: data/strict                      # team.mode: table — папка со strict_features.parquet и .json
+  team_ws: data/strict/team_ws           # team.mode: build — рабочая копия кода команды, таблица в strict_compare/
+  # results: results/strict_<tag>.json, submission: results/submission_strict_<tag>.csv — по умолчанию от тега
+
+team:                                    # откуда берутся признаки команды (семейство TM)
+  mode: table                            # table — готовая таблица paths.team; build — этап team строит её их кодом
+  cpu_lock: null                         # замок шагов цепочки команды; null — data/strict/team_logs/inner.lock
+                                         # (конвейер запускается целиком под flock /tmp/night_cpu.lock)
 
 threads: 6                               # LightGBM, CatBoost и модель доли кликов объявления (C) на процессоре
 
 # A — поля строки; S — лента показов из строго более ранних минут; L — метки прошлого до границы блока;
 # H — выданная история; G — граф совместных просмотров (часть про объявление); C — прогноз доли кликов объявления
-# по векторам и атрибутам; TM — 109 признаков команды без меток (готовая таблица из paths.team)
+# по векторам и атрибутам; TM — 109 признаков команды без меток (см. team)
 families: [A, S, L, H, G, C, TM]
 
 # Обучающие блоки [начало, конец, граница известных меток] в минутах от начала train; только train (< 2880).
@@ -62,16 +67,18 @@ blend: [nn, xgb, lgb, cat]               # среднее рангов с рав
 
 audit:
   checks: [trunc, mats]                  # trunc — обрезка ленты, mats — матрицы против свежего пересчёта; ещё есть labels
-  trunc_rows: 10
+  trunc_rows: 10                         # 4 test, 4 val, 2 train из последнего блока
+  trunc_per_block: 3                     # ещё по 3 строки train на каждый обучающий блок, 2 из них с первых 10 минут блока
 
 # --smoke: накладывается поверх конфига. Один последний обучающий блок, по одному сиду, мало деревьев и эпох.
 smoke:
   tag: smoke
   train_blocks_last: 1
-  paths: {work: data/strict/smoke, submission: data/strict/smoke/submission.csv, results: data/strict/smoke/results.json}
+  paths: {submission: data/strict/smoke/submission.csv, results: data/strict/smoke/results.json}
+  register: false                        # проба в реестр экспериментов не пишется
   models:
     nn: {seeds: [0], params: {epochs: 1}}
     xgb: {seeds: [0], rounds: 50}
     lgb: {seeds: [0], rounds: 50}
     cat: {seeds: [0], rounds: 50}
-  audit: {checks: [trunc, mats], trunc_rows: 2}
+  audit: {checks: [trunc, mats], trunc_rows: 2, trunc_per_block: 1}

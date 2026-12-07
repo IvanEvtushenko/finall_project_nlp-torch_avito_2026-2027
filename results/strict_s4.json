@@ -61,8 +61,7 @@
   ]
  },
  "timing": {
-  "matrices": 34.5,
-  "audit": 247.8
+  "matrices": 40.4
  },
  "audit": {
   "trunc": {
@@ -224,5 +223,11 @@
    "stale_diffs": 0,
    "ok": true
   }
- }
+ },
+ "config": "config/strict_lag.yaml",
+ "stages": {
+  "matrices": "5f44a33375c6"
+ },
+ "models": {},
+ "skipped": []
 }

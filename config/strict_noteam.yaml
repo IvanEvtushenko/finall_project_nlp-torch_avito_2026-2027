@@ -1,6 +1,5 @@
 # Итоговый вариант без признаков команды: весь train после первых 8 часов, только наши семейства A,S,L,H,G,C.
 base: strict.yaml
 tag: s6_noteam
-paths: {work: data/strict/s6_noteam, team: null, submission: results/submission_strict_s6_noteam.csv,
-        results: results/strict_s6_noteam.json}
 families: [A, S, L, H, G, C]
+audit: {checks: [mats]}                  # обрезка ленты та же, что у strict.yaml: S, L, G не зависят от TM

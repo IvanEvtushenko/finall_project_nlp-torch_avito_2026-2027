@@ -9,7 +9,8 @@
 так же, как строки test.
 
 Кеш стенда (build_cache.py) должен быть собран: отсюда берутся base.parquet и labels.parquet.
-Перенесено из scratch/geo/geo.py без изменения логики; пути CACHE и OUT выставляет pipeline.py из конфига.
+Перенесено из scratch/geo/geo.py; пути CACHE и OUT выставляет pipeline.py из конфига. Отличие от scratch/geo одно:
+метка до cut доступна, если сессия закончилась до cut по строкам до начала блока (ended_before), а не по всей ленте.
 """
 import time
 from pathlib import Path
@@ -18,7 +19,10 @@ import numpy as np
 import pandas as pd
 
 CACHE = None       # кеш стенда (paths.cache), выставляет pipeline.configure
-OUT = None         # кеш признаков по блокам (paths.feats), выставляет pipeline.configure
+OUT = None         # кеш признаков по блокам (paths.feats/FEATS_VERSION), выставляет pipeline.configure
+# Версия логики признаков: входит в путь кеша признаков и в отпечаток этапа matrices.
+# v1 — как в scratch/geo (конец сессии по всей ленте); v2 — конец сессии по строкам до начала блока (ended_before).
+FEATS_VERSION = "v2"
 TB = 8192         # множитель времени в составном ключе: t < 4320 < TB
 DAY = 1440
 BLOCK = 480        # длина блока в минутах, как у test
@@ -204,6 +208,19 @@ def stream(a, keys):
 
 
 # ----------------------------------------------------------------- метки прошлого для блока
+def ended_before(a, cut, b0):
+    """Сессия строки закончилась до cut по тому, что видно на начало блока b0: её последняя строка из минут < b0
+    стоит раньше cut. Строки с t >= b0 для строк блока — будущее, их не смотрим (в scratch/geo здесь был
+    a.s_end по всей ленте: метки сессии, которая продолжится только после минуты строки, выбрасывались).
+    Нужна только для строк с t < cut. В окнах V8, V, TEST и в блоках с отставанием 16–24 ч результат тот же,
+    что у a.s_end < cut: сессии не переходят через полночь и не прерываются на 16 часов."""
+    t, s = a.t.values, a.s.values
+    seen = t < b0
+    last = np.full(int(s.max()) + 1, -1, dtype=np.int64)
+    np.maximum.at(last, s[seen], t[seen])
+    return last[s] < cut
+
+
 LAB = (("i", 20), ("u", 5), ("ui", 2), ("uc", 5), ("us", 5), ("ub", 5), ("brand", 50), ("sub", 200))
 
 
@@ -230,7 +247,7 @@ def label_feats(a, keys, b0, b1, rule="full", avail=None, cut=None, pool=None):
     if rule == "release":
         base = labelled & (avail < cut)
     else:
-        base = labelled & (a.s_end.values < cut)
+        base = labelled & ended_before(a, cut, b0)
     live = a.y.notna().values                        # только для замера потолка: метки до текущей минуты
     y0 = a.y.fillna(0).values
     sets = {False: (base, base.astype(np.float64), np.where(base, y0, 0.0), cut),

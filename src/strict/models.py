@@ -19,13 +19,13 @@ from sklearn.metrics import roc_auc_score
 from . import geo
 
 
-def load(work, windows):
+def load(mat_dir, windows):
     """Обучающая матрица и матрицы окон: (Xtr, ytr, {окно: (X, y, meta)})."""
-    tr = pd.read_parquet(work / "mat_train.parquet")
+    tr = pd.read_parquet(mat_dir / "mat_train.parquet")
     feats = [c for c in tr.columns if c != "y"]
     evals = {}
     for w in windows:
-        ev = pd.read_parquet(work / f"mat_{w}_eval.parquet")
+        ev = pd.read_parquet(mat_dir / f"mat_{w}_eval.parquet")
         evals[w] = (ev[feats], ev.y.to_numpy(np.float64), ev[["rid", "row_id"]])
     return tr[feats], tr.y.values, evals
 
@@ -102,11 +102,11 @@ def fit_nn(Xtr, ytr, evals, spec, threads):
 FIT = {"lgb": fit_lgb, "xgb": fit_xgb, "cat": fit_cat, "nn": fit_nn}
 
 
-def run_model(name, cfg, work):
-    """Обучить модель name по конфигу, записать pred_<модель>_<окно>.parquet и auc_<модель>.json."""
+def run_model(name, cfg, mat_dir, out_dir):
+    """Обучить модель name по конфигу на матрицах из mat_dir, записать в out_dir pred_<окно>.parquet и auc.json."""
     spec = cfg["models"][name]
     t0 = time.time()
-    Xtr, ytr, evals = load(work, list(cfg["windows"]))
+    Xtr, ytr, evals = load(mat_dir, list(cfg["windows"]))
     geo.log(name, "train", Xtr.shape, {w: len(e[1]) for w, e in evals.items()}, "сиды", spec["seeds"])
     res = {"seeds": list(spec["seeds"]), "by_seed": {}, "auc": {}, "n": {}}
     out = None
@@ -118,11 +118,11 @@ def run_model(name, cfg, work):
                 geo.log(f"  {name} {w} сид {seed}: AUC {a:.5f}")
     for w, (_, y, meta) in evals.items():
         p = np.mean(out[w], axis=0).astype("float32")
-        meta.assign(p=p).to_parquet(work / f"pred_{name}_{w}.parquet", index=False)
+        meta.assign(p=p).to_parquet(out_dir / f"pred_{w}.parquet", index=False)
         res["n"][w] = int(len(p))
         if not np.isnan(y).any():
             res["auc"][w] = float(roc_auc_score(y, p))
             geo.log(f"{name} {w} среднее {len(out[w])} сидов: AUC {res['auc'][w]:.5f}")
     res["sec"] = round(time.time() - t0, 1)
-    (work / f"auc_{name}.json").write_text(json.dumps(res, indent=1))
+    (out_dir / "auc.json").write_text(json.dumps(res, indent=1))
     return res

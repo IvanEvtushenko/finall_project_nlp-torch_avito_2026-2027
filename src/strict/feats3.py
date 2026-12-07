@@ -6,7 +6,8 @@ graph_feats считается для блока [b0, b1):
   - в связях «история устройства -> кандидат» вклад самого устройства в граф вычитается;
   - метки соседей берутся как в geo.label_feats: y известна, t < b0, сессия закончилась до b0.
 Показы ленты здесь не используются.
-Перенесено из scratch/geo/feats3.py без изменения логики; граф совместных кликов (coclick) в итог не входит и не перенесён.
+Перенесено из scratch/geo/feats3.py; граф совместных кликов (coclick) в итог не входит и не перенесён.
+Отличие от scratch/geo: конец сессии для доступности меток берётся по строкам до начала блока (geo.ended_before).
 """
 import numpy as np
 import pandas as pd
@@ -74,7 +75,7 @@ def one_block(D, gb, b0, b1, cut=None, pool=None):
     off = W.row != W.col
     cosv = W.data[off] / np.sqrt(deg[W.row[off]] * deg[W.col[off]])
     W = sp.csr_matrix((cosv, (W.row[off], W.col[off])), shape=C.shape)
-    elig = a.y.notna().values & (t_all < cut) & (a.s_end.values < cut)
+    elig = a.y.notna().values & (t_all < cut) & geo.ended_before(a, cut, b0)
     if pool is not None:      # доли кликов соседей «вне фолда», как в geo.label_feats
         elig = a.y.notna().values & (t_all < pool) & ~((t_all >= b0 - 60) & (t_all < b1 + 60))
     ii = a.i.values[elig]
