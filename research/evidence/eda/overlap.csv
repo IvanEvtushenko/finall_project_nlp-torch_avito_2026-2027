@@ -1,0 +1,13 @@
+source,target,key,rows,share_rows,share_ids
+train,val,user_id,200000,0.482475,0.3891350094141101
+train,val,item_id,200000,0.955475,0.8396051103368176
+train,val,session_id,200000,0.0,0.0
+train,val,request_id,200000,0.0,0.0
+train,test,user_id,200000,0.459095,0.36643385373870174
+train,test,item_id,200000,0.946225,0.8223280684805321
+train,test,session_id,200000,0.0,0.0
+train,test,request_id,200000,0.0,0.0
+val,test,user_id,200000,0.19108,0.1303368940016434
+val,test,item_id,200000,0.85226,0.5474847783594329
+val,test,session_id,200000,0.0,0.0
+val,test,request_id,200000,0.0,0.0
