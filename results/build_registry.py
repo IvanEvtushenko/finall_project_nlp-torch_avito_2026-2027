@@ -588,6 +588,93 @@ for model, (mname, dkey, ns, trees) in TM.items():
             note=(f"разница строго − контроль {float(dd['strict_minus_control']):.4f}, 95% интервал "
                   f"[{float(dd['ci95_low']):.4f}; {float(dd['ci95_high']):.4f}] ({TEAM_REL}/delta_ci.csv)").replace(".", ","))
 
+# 27. Ночь 08.12: проверки поверх варианта «весь train + входы команды без меток» (стенд, GEO_GEOM=g2f)
+import ast
+hn = j(OUTF / "harness_g2f.json")
+nsrc = rel(OUTF / "harness_g2f.json")
+RN = "да: обучающие блоки со свежими метками; признаки проверочных строк по правилам (в стенде scratch/geo у обучающих строк конец сессии считался по всей ленте, исправлено в src/strict)"
+TB = {f: hn["башни: контроль"][f]["auc"]["300"] for f in ("V8", "V")}
+HYP_T = "Гипотеза Дениса: произведение двух башен (устройство и объявление), обученных на клик, как признак бустинга"
+for key, var in [("башни: контроль", "контроль: наши признаки + 109 входов команды, весь train"),
+                 ("башни: + произведение, без id", "+ произведение башен, башни без id"),
+                 ("башни: + 6 колонок, без id", "+ 6 колонок (произведение, логит, смещения, нормы), без id"),
+                 ("башни: + произведение, с id", "+ произведение башен, с эмбеддингами id"),
+                 ("башни: + 6 колонок, с id", "+ 6 колонок, с эмбеддингами id"),
+                 ("башни: + 6 колонок, цель повтор", "+ 6 колонок, цель «пару показали снова через 1–4 минуты»")]:
+    harness_row(key, "Две башни (гипотеза Дениса)", HYP_T, var, "база" if key.endswith("контроль") else "не взяли",
+                "scratch/geo/feats10.py", base={} if key.endswith("контроль") else TB, rules=RN, data=hn, srcp=nsrc,
+                note="сеть для блока учится только на метках до его границы; проверка порчей меток пройдена (out_full/tower.log)")
+CB = {f: hn["сборка: база s6, до 800 деревьев"][f]["auc"]["500"] for f in ("V8", "V")}
+HYP_C = "Малые плюсы складываются: длинное обучение и признак объявления на полных векторах поверх лучшего варианта"
+for key, var in [("сборка: база s6, до 800 деревьев", "контроль, кривая до 800 деревьев"),
+                 ("сборка: + полные векторы", "+ прогноз доли кликов объявления на полных векторах (896 чисел)")]:
+    for f, r in hn[key].items():
+        pk, kk = peak(r["auc"])
+        add(epoch=STRICT, group="Сборка из лучшего", hypothesis=HYP_C, variant=var, model="XGBoost", seeds=2, seed_agg=MEAN, trees=500,
+            window=f, train_rows=r["n_train"], n_cols=r["cols"], auc=r["auc"]["500"], base_auc="" if "контроль" in var else CB[f],
+            decision="база" if "контроль" in var else "не взяли", rules=RN, script="scratch/geo/exp_combo.py",
+            source=f"{nsrc} [{key}/{f}]", note=f"максимум кривой {pk:.5f} на {kk} деревьях".replace(".", ","))
+HYP_I = "Настройки под вдвое больший train: веса строк, глубина, шаг, смешанные отставания меток"
+imp, IB = [], {}
+for line in (OUTF / "exp_improve.log").read_text().splitlines():
+    m = re.search(r"\] (.+?)\s+(V8|V)\s+строк\s+(\d+)\s+(\{.*\})\s*$", line)
+    if m:
+        imp.append((m.group(1).strip(), m.group(2), int(m.group(3)), ast.literal_eval(m.group(4))))
+for name, f, n_tr, curve in imp:
+    if name.startswith("контроль"):
+        IB[f] = curve[500]
+for name, f, n_tr, curve in imp:
+    ctrl = name.startswith("контроль")
+    pk, kk = max(((v, k) for k, v in curve.items()))
+    add(epoch=STRICT, group="Настройки на всём train", hypothesis=HYP_I, variant=name, model="XGBoost", seeds=2, seed_agg=MEAN, trees=500,
+        window=f, train_rows=n_tr, auc=curve[500], base_auc="" if ctrl else IB[f], decision="база" if ctrl else "не взяли", rules=RN,
+        script="scratch/geo/exp_improve.py", source=f"{rel(OUTF / 'exp_improve.log')} [{name} {f}]",
+        note=f"максимум кривой {pk:.5f} на {kk} деревьях".replace(".", ","))
+ns = j(OUTF / "nn_s6_search.json")
+NNAME = {"d3": "3 эпохи", "d4": "как в итоге: 4 эпохи, ширина 256, cross ранга 16", "d5": "5 эпох", "d6": "6 эпох", "k4": "cross ранга 32",
+         "k6": "cross ранга 32, 6 эпох", "dw4": "ширина 512", "dw6": "ширина 512, 6 эпох", "de4": "эмбеддинги категорий 10",
+         "dd4": "три слоя MLP"}
+for key, r in ns.items():
+    v, f, _ = key.split("/")
+    add(epoch=STRICT, group="Настройки сети на всём train", hypothesis="Сети на вдвое большем train нужна другая ёмкость или длина обучения",
+        variant=NNAME.get(v, v), model="Нейросеть (MLP + cross)", seeds=1, seed_agg=ONE, window=f, auc=r["curve"][-1],
+        base_auc="" if v == "d4" else ns[f"d4/{f}/s0"]["curve"][-1], decision="база" if v == "d4" else "не взяли", rules=RN,
+        script="scratch/geo/nn.py", source=f"{rel(OUTF / 'nn_s6_search.json')} [{key}]",
+        note="AUC по эпохам: " + ", ".join(f"{x:.5f}" for x in r["curve"]).replace(".", ",") + "; один сид, разброс между сидами около 0,0005")
+tb = j(OUTF / "team_blend.json")
+TBASE = tb["наши четыре (s6)"]["V"]
+for name, r in tb.items():
+    if not isinstance(r, dict):
+        continue
+    note = ""
+    if "ci95" in r:
+        note = f"разница к нашей смеси {r['delta_V']:+.5f}, 95% интервал [{r['ci95'][0]:+.5f}; {r['ci95'][1]:+.5f}], бутстреп по устройствам".replace(".", ",")
+    add(epoch=STRICT, group="Модели команды в смеси", hypothesis="Модели команды, переобученные по правилам, добавляют разнообразия нашей смеси",
+        variant=name, model="смесь по рангам", seed_agg=AVG, window="V", auc=r["V"], base_auc="" if name == "наши четыре (s6)" else TBASE,
+        decision="база" if name == "наши четыре (s6)" else ("справочно" if name == "пара команды по правилам" else "не взяли"),
+        rules="да: модели команды обучены только на train, входы по меткам у test видят только клики train",
+        script="scratch/geo/exp_team_blend.py", source=f"{rel(OUTF / 'team_blend.json')} [{name}]", note=note)
+# точка отсчёта Дениса по правилам: замер команды, не наш
+den = {r["fold"]: r for r in csv.DictReader((ROOT / "research/evidence/catboost_67/catboost_blends.csv").open())
+       if r["method"] == "seed_average" and r["model"] == "without_request_size"}
+for f in ("T3", "V"):
+    r = den[f]
+    add(epoch=STRICT, group="Сравнение с моделями команды", hypothesis="Сколько даёт CatBoost из src/ (67 входов) без размера запроса",
+        variant="CatBoost Дениса, 67 входов, без размера запроса (замер команды)", model="CatBoost", seeds=2, seed_agg=AVG, trees=157,
+        window=f, n=int(r["rows"]), auc=float(r["auc"]), base_auc=float(r["reference_auc"]), decision="справочно",
+        rules="да для val: без размера запроса, метки только train; прогноз для test в их коде видит клики val",
+        script="research/reproduce/scripts/payload/analysis/catboost_research.py",
+        source=f"research/evidence/catboost_67/catboost_blends.csv [{f}/seed_average/without_request_size]",
+        note="база — та же модель с размером запроса; сиды 42 и 91")
+
+# ------------------------------------------------------------------ прогоны конвейера src/strict
+# Строки пишет сам конвейер (src/strict/pipeline.py, функция register) после каждого прогона со смесью;
+# здесь они дописываются в конец реестра как есть, номер строки ставится ниже.
+RUNS = ROOT / "results/pipeline_runs.csv"
+if RUNS.exists():
+    for r in csv.DictReader(RUNS.open(encoding="utf-8")):
+        add(**{k: v for k, v in r.items() if k != "id"})
+
 # ------------------------------------------------------------------ запись
 for i, r in enumerate(rows, 1):
     r["id"] = i
