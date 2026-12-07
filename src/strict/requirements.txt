@@ -9,3 +9,4 @@ xgboost==3.4.1
 catboost==1.2.10
 torch==2.11.0
 pyyaml==6.0.4
+# Для team.mode: build (признаки команды строит их код) дополнительно: research/reproduce/requirements/main.txt

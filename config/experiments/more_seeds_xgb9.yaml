@@ -1,0 +1,9 @@
+# То же, что more_seeds, но XGBoost глубины 9: на стенде это дало +0,0006 на V8 и +0,0003 на V (2 сида, exp_improve).
+base: more_seeds.yaml
+tag: exp_more_seeds_xgb9
+hypothesis: XGBoost глубины 9 на вдвое большем train лучше глубины 7
+compare_to: exp_more_seeds
+models:
+  xgb:
+    params: {max_depth: 9, min_child_weight: 80}
+audit: {checks: [mats]}
