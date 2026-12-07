@@ -1,0 +1,684 @@
+{
+  "criterion": "max 20:00-24:00 T3 AUC after fitting 16:00-20:00 weights; refit weights on T3",
+  "selected": "greedy_auc",
+  "postprocess": "raw",
+  "offsets": [
+    0.026834087906966612,
+    0.030920889410451576,
+    -0.10681698571136845,
+    -0.06447103418977639,
+    0.06785712199905246,
+    -0.037810857926322,
+    0.039181088181061335,
+    -0.029102683409786785,
+    0.06757975308580919,
+    0.006121817437379566,
+    0.006261482067824725,
+    -0.07896315980098767,
+    0.050806965419241755,
+    -0.05258657942476199,
+    0.05257973299695035,
+    0.00048222640044693824
+  ],
+  "nominees": [
+    {
+      "name": "legacy_mixed6",
+      "family": "legacy",
+      "T3": "data/research_cache/open_legacy/mixed_T3.parquet",
+      "V": "data/research_cache/open_legacy/mixed_V.parquet",
+      "TEST": "data/research_cache/open_legacy/mixed_TEST.parquet"
+    },
+    {
+      "name": "feedback_matured_220",
+      "family": "feedback",
+      "T3": "data/research_cache/open_feedback/matured_T3_220.parquet",
+      "V": "data/research_cache/open_feedback/matured_V_220.parquet",
+      "TEST": "data/research_cache/open_feedback/matured_TEST_220.parquet"
+    },
+    {
+      "name": "joint_all_extra_300",
+      "family": "joint",
+      "T3": "data/research_cache/open_joint/all_extra_T3_300.parquet",
+      "V": "data/research_cache/open_joint/all_extra_V_300.parquet",
+      "TEST": "data/research_cache/open_joint/all_extra_TEST_300.parquet"
+    },
+    {
+      "name": "joint_all_reg_300",
+      "family": "joint",
+      "T3": "data/research_cache/open_joint/all_reg_T3_300.parquet",
+      "V": "data/research_cache/open_joint/all_reg_V_300.parquet",
+      "TEST": "data/research_cache/open_joint/all_reg_TEST_300.parquet"
+    },
+    {
+      "name": "xgb_reg12_smooth_seedmean",
+      "family": "xgb",
+      "T3": "data/research_cache/open_boost/xgb_reg12_smooth_seedmean_T3.parquet",
+      "V": "data/research_cache/open_boost/xgb_reg12_smooth_seedmean_V.parquet",
+      "TEST": "data/research_cache/open_boost/xgb_reg12_smooth_seedmean_TEST.parquet"
+    },
+    {
+      "name": "xgb_reg12_smooth",
+      "family": "xgb",
+      "T3": "data/research_cache/open_boost/xgb_reg12_smooth_T3.parquet",
+      "V": "data/research_cache/open_boost/xgb_reg12_smooth_V.parquet",
+      "TEST": "data/research_cache/open_boost/xgb_reg12_smooth_TEST.parquet"
+    },
+    {
+      "name": "xgb_reg_deep",
+      "family": "xgb",
+      "T3": "data/research_cache/open_boost/xgb_reg_deep_T3.parquet",
+      "V": "data/research_cache/open_boost/xgb_reg_deep_V.parquet",
+      "TEST": "data/research_cache/open_boost/xgb_reg_deep_TEST.parquet"
+    },
+    {
+      "name": "xgb_rank_global",
+      "family": "xgb",
+      "T3": "data/research_cache/open_boost/xgb_rank_global_T3.parquet",
+      "V": "data/research_cache/open_boost/xgb_rank_global_V.parquet",
+      "TEST": "data/research_cache/open_boost/xgb_rank_global_TEST.parquet"
+    },
+    {
+      "name": "hgb_joint",
+      "family": "hgb",
+      "T3": "data/research_cache/open_boost/hgb_joint_T3.parquet",
+      "V": "data/research_cache/open_boost/hgb_joint_V.parquet",
+      "TEST": "data/research_cache/open_boost/hgb_joint_TEST.parquet"
+    },
+    {
+      "name": "lgb_joint_big",
+      "family": "lgb",
+      "T3": "data/research_cache/open_boost/lgb_joint_big_T3.parquet",
+      "V": "data/research_cache/open_boost/lgb_joint_big_V.parquet",
+      "TEST": "data/research_cache/open_boost/lgb_joint_big_TEST.parquet"
+    },
+    {
+      "name": "lgb_expanded",
+      "family": "lgb",
+      "T3": "data/research_cache/open_boost/lgb_expanded_T3.parquet",
+      "V": "data/research_cache/open_boost/lgb_expanded_V.parquet",
+      "TEST": "data/research_cache/open_boost/lgb_expanded_TEST.parquet"
+    },
+    {
+      "name": "hgb_expanded",
+      "family": "hgb",
+      "T3": "data/research_cache/open_boost/hgb_expanded_T3.parquet",
+      "V": "data/research_cache/open_boost/hgb_expanded_V.parquet",
+      "TEST": "data/research_cache/open_boost/hgb_expanded_TEST.parquet"
+    },
+    {
+      "name": "xgb_rank_lean",
+      "family": "xgb",
+      "T3": "data/research_cache/open_boost/xgb_rank_lean_T3.parquet",
+      "V": "data/research_cache/open_boost/xgb_rank_lean_V.parquet",
+      "TEST": "data/research_cache/open_boost/xgb_rank_lean_TEST.parquet"
+    },
+    {
+      "name": "cat_wide_native",
+      "family": "cat",
+      "T3": "data/research_cache/open_cat/predictions_T3_wide_native.parquet",
+      "V": "data/research_cache/open_cat/predictions_V_wide_native.parquet",
+      "TEST": "data/research_cache/open_cat/predictions_TEST_wide_native.parquet"
+    },
+    {
+      "name": "cat_hybrid_reg",
+      "family": "cat",
+      "T3": "data/research_cache/open_cat/predictions_T3_hybrid_reg.parquet",
+      "V": "data/research_cache/open_cat/predictions_V_hybrid_reg.parquet",
+      "TEST": "data/research_cache/open_cat/predictions_TEST_hybrid_reg.parquet"
+    },
+    {
+      "name": "context_echo_d9_t157_two_seeds",
+      "family": "context",
+      "T3": "data/research_cache/open_context/T3_echo_d9_t157_two_seeds.parquet",
+      "V": "data/research_cache/open_context/V_echo_d9_t157_two_seeds.parquet",
+      "TEST": "data/research_cache/open_context/TEST_echo_d9_t157_two_seeds.parquet"
+    },
+    {
+      "name": "context_peer_adjustment",
+      "family": "context",
+      "T3": "data/research_cache/open_context/T3_context_peers_adjusted.parquet",
+      "V": "data/research_cache/open_context/V_context_peers_adjusted.parquet",
+      "TEST": "data/research_cache/open_context/TEST_context_peers_adjusted.parquet"
+    },
+    {
+      "name": "context_echo_lift",
+      "family": "context",
+      "T3": "data/research_cache/open_context/T3_echo_lift.parquet",
+      "V": "data/research_cache/open_context/V_echo_lift.parquet",
+      "TEST": "data/research_cache/open_context/TEST_echo_lift.parquet"
+    },
+    {
+      "name": "history_expanded_d9_157_two_seeds",
+      "family": "history",
+      "T3": "data/research_cache/open_history/T3_selected_mean.parquet",
+      "V": "data/research_cache/open_history/V_selected_mean.parquet",
+      "TEST": "data/research_cache/open_history/TEST_selected_mean.parquet"
+    },
+    {
+      "name": "neural_din_no_id",
+      "family": "neural",
+      "T3": "data/research_cache/open_neural/T3_din_no_id_nominee.parquet",
+      "V": "data/research_cache/open_neural/V_din_no_id_nominee.parquet",
+      "TEST": "data/research_cache/open_neural/TEST_din_no_id_nominee.parquet"
+    },
+    {
+      "name": "neural_joint_attention",
+      "family": "neural",
+      "T3": "data/research_cache/open_neural/T3_joint_attention_nominee.parquet",
+      "V": "data/research_cache/open_neural/V_joint_attention_nominee.parquet",
+      "TEST": "data/research_cache/open_neural/TEST_joint_attention_nominee.parquet"
+    },
+    {
+      "name": "neural_semantic_aux_s42_91",
+      "family": "neural",
+      "T3": "data/research_cache/open_neural/T3_semantic_aux_s42_91_nominee.parquet",
+      "V": "data/research_cache/open_neural/V_semantic_aux_s42_91_nominee.parquet",
+      "TEST": "data/research_cache/open_neural/TEST_semantic_aux_s42_91_nominee.parquet"
+    },
+    {
+      "name": "release_C_mix60",
+      "family": "release",
+      "T3": "data/research_cache/open_release/C_mix60_T3_95.parquet",
+      "V": "data/research_cache/open_release/C_mix60_V_95.parquet",
+      "TEST": "data/research_cache/open_release/C_mix60_TEST_95.parquet"
+    },
+    {
+      "name": "release_A",
+      "family": "release",
+      "T3": "data/research_cache/open_release/A_T3_95.parquet",
+      "V": "data/research_cache/open_release/A_V_95.parquet",
+      "TEST": "data/research_cache/open_release/A_TEST_95.parquet"
+    },
+    {
+      "name": "release_C_delay180",
+      "family": "release",
+      "T3": "data/research_cache/open_release/C_delay180_T3_95.parquet",
+      "V": "data/research_cache/open_release/C_delay180_V_95.parquet",
+      "TEST": "data/research_cache/open_release/C_delay180_TEST_95.parquet"
+    },
+    {
+      "name": "release_C_delay60",
+      "family": "release",
+      "T3": "data/research_cache/open_release/C_delay60_T3_95.parquet",
+      "V": "data/research_cache/open_release/C_delay60_V_95.parquet",
+      "TEST": "data/research_cache/open_release/C_delay60_TEST_95.parquet"
+    },
+    {
+      "name": "open_fm_single",
+      "family": "sparse",
+      "T3": "data/research_cache/open_sparse/fm_single_T3.parquet",
+      "V": "data/research_cache/open_sparse/fm_single_V.parquet",
+      "TEST": "data/research_cache/open_sparse/fm_single_TEST.parquet"
+    },
+    {
+      "name": "open_lr_single",
+      "family": "sparse",
+      "T3": "data/research_cache/open_sparse/lr_single_T3.parquet",
+      "V": "data/research_cache/open_sparse/lr_single_V.parquet",
+      "TEST": "data/research_cache/open_sparse/lr_single_TEST.parquet"
+    },
+    {
+      "name": "open_lr_cross",
+      "family": "sparse",
+      "T3": "data/research_cache/open_sparse/lr_cross_T3.parquet",
+      "V": "data/research_cache/open_sparse/lr_cross_V.parquet",
+      "TEST": "data/research_cache/open_sparse/lr_cross_TEST.parquet"
+    },
+    {
+      "name": "open_stable",
+      "family": "sparse",
+      "T3": "data/research_cache/open_sparse/stable_T3.parquet",
+      "V": "data/research_cache/open_sparse/stable_V.parquet",
+      "TEST": "data/research_cache/open_sparse/stable_TEST.parquet"
+    },
+    {
+      "name": "open_leaf_only",
+      "family": "leaf",
+      "T3": "data/research_cache/open_sparse/leaf_only_T3.parquet",
+      "V": "data/research_cache/open_sparse/leaf_only_V.parquet",
+      "TEST": "data/research_cache/open_sparse/leaf_only_TEST.parquet"
+    },
+    {
+      "name": "open_leaf_offset",
+      "family": "leaf",
+      "T3": "data/research_cache/open_sparse/leaf_offset_T3.parquet",
+      "V": "data/research_cache/open_sparse/leaf_offset_V.parquet",
+      "TEST": "data/research_cache/open_sparse/leaf_offset_TEST.parquet"
+    },
+    {
+      "name": "open_stable_leaf_offset",
+      "family": "leaf",
+      "T3": "data/research_cache/open_sparse/stable_leaf_offset_T3.parquet",
+      "V": "data/research_cache/open_sparse/stable_leaf_offset_V.parquet",
+      "TEST": "data/research_cache/open_sparse/stable_leaf_offset_TEST.parquet"
+    },
+    {
+      "name": "semantic_lgb_both_120",
+      "family": "semantic",
+      "T3": "data/research_cache/open_semantic/both_T3_120.parquet",
+      "V": "data/research_cache/open_semantic/both_V_120.parquet",
+      "TEST": "data/research_cache/open_semantic/both_TEST_120.parquet"
+    },
+    {
+      "name": "semantic_cat_both_100",
+      "family": "semantic_cat",
+      "T3": "data/research_cache/open_semantic_cat/both_T3_100.parquet",
+      "V": "data/research_cache/open_semantic_cat/both_V_100.parquet",
+      "TEST": "data/research_cache/open_semantic_cat/both_TEST_100.parquet"
+    },
+    {
+      "name": "fusion_cat_control",
+      "family": "fusion_cat",
+      "T3": "data/research_cache/open_fusion_cat/control_T3.parquet",
+      "V": "data/research_cache/open_fusion_cat/control_V.parquet",
+      "TEST": "data/research_cache/open_fusion_cat/control_TEST.parquet"
+    },
+    {
+      "name": "fusion_cat_wide",
+      "family": "fusion_cat",
+      "T3": "data/research_cache/open_fusion_cat/wide_T3.parquet",
+      "V": "data/research_cache/open_fusion_cat/wide_V.parquet",
+      "TEST": "data/research_cache/open_fusion_cat/wide_TEST.parquet"
+    },
+    {
+      "name": "fusion_cat_wide_extended",
+      "family": "fusion_cat",
+      "T3": "data/research_cache/open_fusion_cat/wide_extended_T3.parquet",
+      "V": "data/research_cache/open_fusion_cat/wide_extended_V.parquet",
+      "TEST": "data/research_cache/open_fusion_cat/wide_extended_TEST.parquet"
+    },
+    {
+      "name": "purged_extra_two",
+      "family": "extra_lgb",
+      "T3": "data/research_cache/open_extra/selected_T3.parquet",
+      "V": "data/research_cache/open_extra/selected_V.parquet",
+      "TEST": "data/research_cache/open_extra/selected_TEST.parquet"
+    }
+  ],
+  "chosen": [
+    {
+      "name": "legacy_mixed6",
+      "family": "legacy",
+      "T3": "data/research_cache/open_legacy/mixed_T3.parquet",
+      "V": "data/research_cache/open_legacy/mixed_V.parquet",
+      "TEST": "data/research_cache/open_legacy/mixed_TEST.parquet"
+    },
+    {
+      "name": "feedback_matured_220",
+      "family": "feedback",
+      "T3": "data/research_cache/open_feedback/matured_T3_220.parquet",
+      "V": "data/research_cache/open_feedback/matured_V_220.parquet",
+      "TEST": "data/research_cache/open_feedback/matured_TEST_220.parquet"
+    },
+    {
+      "name": "joint_all_extra_300",
+      "family": "joint",
+      "T3": "data/research_cache/open_joint/all_extra_T3_300.parquet",
+      "V": "data/research_cache/open_joint/all_extra_V_300.parquet",
+      "TEST": "data/research_cache/open_joint/all_extra_TEST_300.parquet"
+    },
+    {
+      "name": "xgb_reg12_smooth_seedmean",
+      "family": "xgb",
+      "T3": "data/research_cache/open_boost/xgb_reg12_smooth_seedmean_T3.parquet",
+      "V": "data/research_cache/open_boost/xgb_reg12_smooth_seedmean_V.parquet",
+      "TEST": "data/research_cache/open_boost/xgb_reg12_smooth_seedmean_TEST.parquet"
+    },
+    {
+      "name": "hgb_joint",
+      "family": "hgb",
+      "T3": "data/research_cache/open_boost/hgb_joint_T3.parquet",
+      "V": "data/research_cache/open_boost/hgb_joint_V.parquet",
+      "TEST": "data/research_cache/open_boost/hgb_joint_TEST.parquet"
+    },
+    {
+      "name": "lgb_joint_big",
+      "family": "lgb",
+      "T3": "data/research_cache/open_boost/lgb_joint_big_T3.parquet",
+      "V": "data/research_cache/open_boost/lgb_joint_big_V.parquet",
+      "TEST": "data/research_cache/open_boost/lgb_joint_big_TEST.parquet"
+    },
+    {
+      "name": "cat_wide_native",
+      "family": "cat",
+      "T3": "data/research_cache/open_cat/predictions_T3_wide_native.parquet",
+      "V": "data/research_cache/open_cat/predictions_V_wide_native.parquet",
+      "TEST": "data/research_cache/open_cat/predictions_TEST_wide_native.parquet"
+    },
+    {
+      "name": "context_echo_lift",
+      "family": "context",
+      "T3": "data/research_cache/open_context/T3_echo_lift.parquet",
+      "V": "data/research_cache/open_context/V_echo_lift.parquet",
+      "TEST": "data/research_cache/open_context/TEST_echo_lift.parquet"
+    },
+    {
+      "name": "history_expanded_d9_157_two_seeds",
+      "family": "history",
+      "T3": "data/research_cache/open_history/T3_selected_mean.parquet",
+      "V": "data/research_cache/open_history/V_selected_mean.parquet",
+      "TEST": "data/research_cache/open_history/TEST_selected_mean.parquet"
+    },
+    {
+      "name": "neural_semantic_aux_s42_91",
+      "family": "neural",
+      "T3": "data/research_cache/open_neural/T3_semantic_aux_s42_91_nominee.parquet",
+      "V": "data/research_cache/open_neural/V_semantic_aux_s42_91_nominee.parquet",
+      "TEST": "data/research_cache/open_neural/TEST_semantic_aux_s42_91_nominee.parquet"
+    },
+    {
+      "name": "release_C_mix60",
+      "family": "release",
+      "T3": "data/research_cache/open_release/C_mix60_T3_95.parquet",
+      "V": "data/research_cache/open_release/C_mix60_V_95.parquet",
+      "TEST": "data/research_cache/open_release/C_mix60_TEST_95.parquet"
+    },
+    {
+      "name": "open_fm_single",
+      "family": "sparse",
+      "T3": "data/research_cache/open_sparse/fm_single_T3.parquet",
+      "V": "data/research_cache/open_sparse/fm_single_V.parquet",
+      "TEST": "data/research_cache/open_sparse/fm_single_TEST.parquet"
+    },
+    {
+      "name": "open_leaf_only",
+      "family": "leaf",
+      "T3": "data/research_cache/open_sparse/leaf_only_T3.parquet",
+      "V": "data/research_cache/open_sparse/leaf_only_V.parquet",
+      "TEST": "data/research_cache/open_sparse/leaf_only_TEST.parquet"
+    },
+    {
+      "name": "semantic_lgb_both_120",
+      "family": "semantic",
+      "T3": "data/research_cache/open_semantic/both_T3_120.parquet",
+      "V": "data/research_cache/open_semantic/both_V_120.parquet",
+      "TEST": "data/research_cache/open_semantic/both_TEST_120.parquet"
+    },
+    {
+      "name": "semantic_cat_both_100",
+      "family": "semantic_cat",
+      "T3": "data/research_cache/open_semantic_cat/both_T3_100.parquet",
+      "V": "data/research_cache/open_semantic_cat/both_V_100.parquet",
+      "TEST": "data/research_cache/open_semantic_cat/both_TEST_100.parquet"
+    },
+    {
+      "name": "fusion_cat_wide",
+      "family": "fusion_cat",
+      "T3": "data/research_cache/open_fusion_cat/wide_T3.parquet",
+      "V": "data/research_cache/open_fusion_cat/wide_V.parquet",
+      "TEST": "data/research_cache/open_fusion_cat/wide_TEST.parquet"
+    },
+    {
+      "name": "purged_extra_two",
+      "family": "extra_lgb",
+      "T3": "data/research_cache/open_extra/selected_T3.parquet",
+      "V": "data/research_cache/open_extra/selected_V.parquet",
+      "TEST": "data/research_cache/open_extra/selected_TEST.parquet"
+    }
+  ],
+  "early_chosen": [
+    "legacy_mixed6",
+    "feedback_matured_220",
+    "joint_all_extra_300",
+    "xgb_reg12_smooth_seedmean",
+    "hgb_joint",
+    "lgb_joint_big",
+    "cat_wide_native",
+    "context_echo_lift",
+    "history_expanded_d9_157_two_seeds",
+    "neural_semantic_aux_s42_91",
+    "release_C_delay60",
+    "open_fm_single",
+    "open_stable_leaf_offset",
+    "semantic_lgb_both_120",
+    "semantic_cat_both_100",
+    "fusion_cat_wide_extended",
+    "purged_extra_two"
+  ],
+  "weights": {
+    "single": {
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "top3": {
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    "equal": {
+      "default": [
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705
+      ]
+    },
+    "tree_plus_neural": {
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0
+      ]
+    },
+    "greedy_auc": {
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.05555555555555555,
+        0.0,
+        0.0,
+        0.1111111111111111,
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.1111111111111111,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.05555555555555555
+      ]
+    },
+    "rank": {
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        4.408257230317291e-18,
+        0.0,
+        1.415774910059848e-18,
+        3.68878641510946e-17,
+        0.0,
+        0.3093124322574126,
+        0.06263871321825136,
+        0.13075048887877513,
+        0.2428086506937454,
+        6.249983890500052e-18,
+        0.06834446517010756,
+        0.18614524978170785,
+        0.0,
+        5.510725655275091e-18
+      ]
+    },
+    "rank_shrink": {
+      "default": [
+        0.09357334974809872,
+        0.0,
+        1.7651776577244275e-18,
+        3.608048884006807e-19,
+        0.01123889582968522,
+        0.015070681459466068,
+        0.0,
+        0.02950217305463501,
+        0.1858214012835517,
+        0.07359234458294843,
+        0.12243328329960233,
+        0.20573604737532108,
+        3.035430361474517e-18,
+        0.08406622986787018,
+        0.1442432336675585,
+        0.03472235983126276,
+        5.2412936904640885e-19
+      ]
+    },
+    "slice_rank": {
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        4.408257230317291e-18,
+        0.0,
+        1.415774910059848e-18,
+        3.68878641510946e-17,
+        0.0,
+        0.3093124322574126,
+        0.06263871321825136,
+        0.13075048887877513,
+        0.2428086506937454,
+        6.249983890500052e-18,
+        0.06834446517010756,
+        0.18614524978170785,
+        0.0,
+        5.510725655275091e-18
+      ],
+      "0": [
+        0.0012090848713171335,
+        3.6952444464994265e-18,
+        6.739224651827547e-18,
+        0.0,
+        7.047800687714193e-21,
+        0.0,
+        0.0,
+        0.0,
+        0.3511210238959838,
+        0.016486511653982253,
+        0.10829355795001198,
+        0.21072738454488293,
+        1.488937496323225e-18,
+        0.049924464755587705,
+        0.2622379723282342,
+        4.105134797982481e-18,
+        2.6061754018095776e-18
+      ],
+      "1": [
+        0.0,
+        1.852140621853122e-18,
+        5.071597908741871e-18,
+        2.484987469208279e-18,
+        0.0,
+        5.140429800551491e-18,
+        0.0,
+        2.928551697441739e-18,
+        0.3388325325387069,
+        0.15577564305136937,
+        0.12346979005820767,
+        0.19212344111564636,
+        0.0,
+        0.03372179573953994,
+        0.15607679749652978,
+        9.865825759223566e-19,
+        1.1576082900805297e-18
+      ],
+      "2": [
+        0.0,
+        0.0,
+        0.06471580063651305,
+        0.04884244156146336,
+        0.13776966540487973,
+        0.066626456456124,
+        0.0,
+        5.171154940687728e-18,
+        0.11152592991574006,
+        1.810420072224062e-18,
+        0.11778106407456451,
+        0.2687523757160928,
+        0.0,
+        0.07777258491203633,
+        0.10621368132258625,
+        0.0,
+        0.0
+      ],
+      "3": [
+        1.4171513510193338e-17,
+        0.0,
+        0.0,
+        2.5399021224002698e-18,
+        0.06953825118117724,
+        5.017685251355912e-18,
+        0.0,
+        0.0,
+        0.2070757850673298,
+        0.09598070671195681,
+        0.14470978937572818,
+        0.19090239982868373,
+        0.0,
+        0.12767387221277537,
+        0.15058254362924667,
+        0.0008359267125927005,
+        0.012700725280509367
+      ]
+    }
+  }
+}
