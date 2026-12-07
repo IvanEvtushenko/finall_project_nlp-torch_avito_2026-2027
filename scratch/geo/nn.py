@@ -42,6 +42,10 @@ VARIANTS.update({f"r{e}": dict(BASE, drop=0.3, wd=0.05, epochs=e) for e in (4, 6
 VARIANTS.update({"w4": dict(BASE, width=512, epochs=4), "n4": dict(BASE, width=128, epochs=4)})
 VARIANTS.update({f"e{e}": dict(VARIANTS["d4"], drop=0.3, wd=0.05, epochs=e) for e in (4, 6)})  # cross + регуляризация
 VARIANTS["k4"] = dict(VARIANTS["d4"], rank=32)
+# под вдвое больший train (вариант «весь train»): шире, длиннее, крупнее эмбеддинги
+VARIANTS.update({"dw4": dict(VARIANTS["d4"], width=512), "dw6": dict(VARIANTS["d4"], width=512, epochs=6),
+                 "de4": dict(VARIANTS["d4"], emb=10), "d5": dict(VARIANTS["d4"], epochs=5),
+                 "dd4": dict(VARIANTS["d4"], depth=3), "k6": dict(VARIANTS["d4"], rank=32, epochs=6)})
 FOLDS = os.environ.get("GEO_FOLDS", "V,V8,TEST").split(",")
 FINAL = "d4"                  # MLP + два cross-слоя ранга 16, 4 эпохи: лучший на V и T3
 
