@@ -1,0 +1,12 @@
+# Версии из рабочей среды, на которой сверялись числа (Python 3.12, CUDA 12.8, RTX 3060)
+numpy==2.3.5
+pandas==2.3.3
+pyarrow==21.0.0
+scipy==1.16.3
+scikit-learn==1.7.2
+lightgbm==4.7.0
+xgboost==3.4.1
+catboost==1.2.10
+torch==2.11.0
+pyyaml==6.0.4
+# Для team.mode: build (признаки команды строит их код) дополнительно: research/reproduce/requirements/main.txt

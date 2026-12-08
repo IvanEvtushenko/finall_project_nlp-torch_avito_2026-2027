@@ -1,0 +1,32 @@
+{
+  "submission": {
+    "rows": 200000,
+    "min_probability": 0.0032065485714676,
+    "max_probability": 0.8505427961745933
+  },
+  "model": "greedy_auc",
+  "sha256": "ed707df208f819cfd1ed53cd1d0476fe23f24afd095cb506fd725995d28a3b17",
+  "folds": {
+    "T3": {
+      "rows": 269481,
+      "row_keys_match": true,
+      "max_score_reconstruction_error": 1.1102230246251565e-16,
+      "auc": 0.6661525496164998,
+      "positives": 25798,
+      "devices": 165216
+    },
+    "V": {
+      "rows": 200000,
+      "row_keys_match": true,
+      "max_score_reconstruction_error": 1.1102230246251565e-16,
+      "auc": 0.6695908514414266,
+      "positives": 19229,
+      "devices": 126406
+    },
+    "TEST": {
+      "rows": 200000,
+      "row_keys_match": true,
+      "max_score_reconstruction_error": 1.3877787807814457e-16
+    }
+  }
+}

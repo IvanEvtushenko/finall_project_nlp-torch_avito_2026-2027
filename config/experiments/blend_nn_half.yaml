@@ -1,0 +1,14 @@
+# Состав смеси: сеть получает половину веса, деревья — вторую половину (LightGBM и XGBoost глубины 9), CatBoost не входит.
+# Довод без меток: сеть — единственная модель, непохожая на остальные (корреляция рангов с деревьями 0,972,
+# у XGBoost с LightGBM 0,996), а при равных весах три дерева забирают 3/4 смеси.
+# XGBoost глубины 9 на 6 сидах — из exp_more_seeds_xgb9 (+0,0005 на V8 к глубине 7).
+base: ../strict.yaml
+tag: exp_blend_nn_half
+hypothesis: Сеть с половиной веса и деревья без CatBoost дают смесь лучше четырёх моделей поровну
+compare_to: s6
+models:
+  xgb:
+    seeds: [0, 1, 2, 3, 4, 5]
+    params: {max_depth: 9, min_child_weight: 80}
+blend: {nn: 2, lgb: 1, xgb: 1}
+audit: {checks: [mats]}                  # обрезка ленты та же, что у strict.yaml

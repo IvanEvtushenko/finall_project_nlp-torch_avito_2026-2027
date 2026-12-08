@@ -1,0 +1,233 @@
+{
+ "tag": "s4",
+ "families": [
+  "A",
+  "S",
+  "L",
+  "H",
+  "G",
+  "C"
+ ],
+ "train_blocks": [
+  [
+   1440,
+   1920,
+   480
+  ],
+  [
+   1920,
+   2400,
+   960
+  ],
+  [
+   2400,
+   2880,
+   1440
+  ]
+ ],
+ "windows": {
+  "V8": [
+   3360,
+   3840,
+   2400
+  ],
+  "V": [
+   2880,
+   3840,
+   2880
+  ],
+  "TEST": [
+   3840,
+   4320,
+   2880
+  ]
+ },
+ "matrices": {
+  "train": [
+   540901,
+   204
+  ],
+  "V8": [
+   140438,
+   204
+  ],
+  "V": [
+   200000,
+   204
+  ],
+  "TEST": [
+   200000,
+   204
+  ]
+ },
+ "timing": {
+  "matrices": 40.4
+ },
+ "audit": {
+  "trunc": {
+   "rows": 10,
+   "diffs": 0,
+   "ok": true,
+   "detail": [
+    {
+     "part": "test",
+     "rid": 1441095,
+     "t": 4068,
+     "cols": 140,
+     "diffs": 0,
+     "req_changed": 6
+    },
+    {
+     "part": "test",
+     "rid": 1316183,
+     "t": 4225,
+     "cols": 140,
+     "diffs": 0,
+     "req_changed": 5
+    },
+    {
+     "part": "test",
+     "rid": 1272565,
+     "t": 4090,
+     "cols": 140,
+     "diffs": 0,
+     "req_changed": 6
+    },
+    {
+     "part": "test",
+     "rid": 1307959,
+     "t": 4147,
+     "cols": 140,
+     "diffs": 0,
+     "req_changed": 4
+    },
+    {
+     "part": "val",
+     "rid": 1150531,
+     "t": 3728,
+     "cols": 140,
+     "diffs": 0,
+     "req_changed": 7
+    },
+    {
+     "part": "val",
+     "rid": 1097127,
+     "t": 3769,
+     "cols": 140,
+     "diffs": 0,
+     "req_changed": 6
+    },
+    {
+     "part": "val",
+     "rid": 1196119,
+     "t": 3162,
+     "cols": 140,
+     "diffs": 0,
+     "req_changed": 5
+    },
+    {
+     "part": "val",
+     "rid": 1236905,
+     "t": 3547,
+     "cols": 140,
+     "diffs": 0,
+     "req_changed": 5
+    },
+    {
+     "part": "train",
+     "rid": 306136,
+     "t": 2517,
+     "cols": 140,
+     "diffs": 0,
+     "req_changed": 5
+    },
+    {
+     "part": "train",
+     "rid": 647753,
+     "t": 2403,
+     "cols": 140,
+     "diffs": 0,
+     "req_changed": 4
+    }
+   ]
+  },
+  "mats": {
+   "n_train": 540901,
+   "n_train_expected": 540901,
+   "ctr_train": 0.094527468085289,
+   "ctr_expected": 0.094527468085289,
+   "split_of_expected": [
+    540901,
+    0,
+    0
+   ],
+   "train_rows_all_from_train": true,
+   "y_identical": true,
+   "bad_cols": [],
+   "eval_rows": 200000,
+   "eval_all_test": true,
+   "eval_y_nan": true,
+   "t_from_b0_train": [
+    960.0,
+    1439.0
+   ],
+   "t_from_b0_eval": [
+    960.0,
+    1439.0
+   ],
+   "cols_not_from_SLGC_or_base": [],
+   "n_cols_h": 35,
+   "n_cols_tm": 0,
+   "stale": {
+    "eval S": [
+     65,
+     0,
+     []
+    ],
+    "eval C": [
+     6,
+     0,
+     []
+    ],
+    "eval L": [
+     60,
+     0,
+     []
+    ],
+    "eval G": [
+     6,
+     0,
+     []
+    ],
+    "train S": [
+     65,
+     0,
+     []
+    ],
+    "train L": [
+     60,
+     0,
+     []
+    ],
+    "train G": [
+     6,
+     0,
+     []
+    ],
+    "train C": [
+     6,
+     0,
+     []
+    ]
+   },
+   "stale_diffs": 0,
+   "ok": true
+  }
+ },
+ "config": "config/strict_lag.yaml",
+ "stages": {
+  "matrices": "5f44a33375c6"
+ },
+ "models": {},
+ "skipped": []
+}

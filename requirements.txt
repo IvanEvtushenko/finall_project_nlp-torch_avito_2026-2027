@@ -1,0 +1,11 @@
+# Итоговый конвейер src/strict ставится из src/strict/requirements.txt (см. README.md)
+numpy==2.5.3
+pandas==3.0.6
+pyarrow==26.0.0
+scikit-learn==1.9.1
+threadpoolctl==3.7.0
+implicit==0.7.3
+catboost==1.2.10
+optuna==5.1.0
+PyYAML==6.0.3
+matplotlib==3.11.2

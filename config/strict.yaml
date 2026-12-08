@@ -1,0 +1,84 @@
+# Строгий конвейер src/strict: итоговый вариант (тег s6).
+# Обучающие строки — весь train после первых 8 часов со свежими метками, семейства A,S,L,H,G,C,TM,
+# четыре модели, смесь по рангам с равными весами. Запуск: python -m src.strict.pipeline --config config/strict.yaml
+tag: s6
+
+paths:                                   # относительные пути — от корня репозитория
+  raw: data/raw                          # parquet организаторов и sample_submission.csv
+  cache: data/strict/cache               # кеш стенда; этап cache строит его, если нет meta.json
+  feats: data/strict/feats               # кеш признаков по блокам (подпапка — версия логики); общий для всех вариантов
+  stages: data/strict/stages             # готовые этапы: <этап>/<ключ настроек>/, переиспользуются всеми конфигами
+  team: data/strict                      # team.mode: table — папка со strict_features.parquet и .json
+  team_ws: data/strict/team_ws           # team.mode: build — рабочая копия кода команды, таблица в strict_compare/
+  # results: results/strict_<tag>.json, submission: results/submission_strict_<tag>.csv — по умолчанию от тега
+
+team:                                    # откуда берутся признаки команды (семейство TM)
+  mode: table                            # table — готовая таблица paths.team; build — этап team строит её их кодом
+  cpu_lock: null                         # замок шагов цепочки команды; null — data/strict/team_logs/inner.lock
+                                         # (конвейер запускается целиком под flock /tmp/night_cpu.lock)
+
+threads: 12                              # LightGBM, CatBoost и модель доли кликов объявления (C) на процессоре
+
+# A — поля строки; S — лента показов из строго более ранних минут; L — метки прошлого до границы блока;
+# H — выданная история; G — граф совместных просмотров (часть про объявление); C — прогноз доли кликов объявления
+# по векторам и атрибутам; TM — 109 признаков команды без меток (см. team)
+families: [A, S, L, H, G, C, TM]
+
+# Обучающие блоки [начало, конец, граница известных меток] в минутах от начала train; только train (< 2880).
+# Здесь весь train после первых 8 часов, метки до начала блока (отставание 0–8 ч); бывший GEO_GEOM=g2f.
+# Вариант «три блока с отставанием 16–24 ч» — config/strict_lag.yaml.
+train_blocks:
+  - [480, 960, 480]
+  - [960, 1440, 960]
+  - [1440, 1920, 1440]
+  - [1920, 2400, 1920]
+  - [2400, 2880, 2400]
+
+# Окна [начало, конец, граница меток]. Метки val идут только в подсчёт AUC.
+windows:
+  V8: [3360, 3840, 2400]                 # главное: val 08:00–16:00, отставание меток 16–24 ч, как у test
+  V: [2880, 3840, 2880]                  # весь val, справочно (отставание 0–16 ч)
+  TEST: [3840, 4320, 2880]               # test, метки известны до конца train
+
+drop: [lab_hours, lab_prior]             # зависят от номера блока, в test выходят за диапазон обучения
+
+models:
+  nn:                                    # сеть из src/models/nn.py, конфигурация d4
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    params: {min_count: 20, emb: 6, cross: 2, rank: 16, width: 256, depth: 2, drop: 0.1, lr: 0.002, wd: 0.00001,
+             epochs: 4, batch: 4096, clip: 5.0}
+  xgb:                                   # на карте
+    seeds: [0, 1, 2]
+    rounds: 500
+    params: {objective: "binary:logistic", eval_metric: auc, tree_method: hist, device: cuda, eta: 0.03, max_depth: 7,
+             min_child_weight: 40, subsample: 0.8, colsample_bytree: 0.4, reg_lambda: 30.0, max_bin: 256, nthread: 3}
+  lgb:                                   # на процессоре, threads потоков
+    seeds: [0, 1, 2]
+    rounds: 600
+    params: {objective: binary, learning_rate: 0.02, num_leaves: 63, min_data_in_leaf: 300, feature_fraction: 0.4,
+             bagging_fraction: 0.8, bagging_freq: 1, lambda_l2: 50.0, max_bin: 255, verbose: -1}
+  cat:                                   # на процессоре, threads потоков, категории *_code — родные
+    seeds: [0, 1]
+    rounds: 600
+    params: {learning_rate: 0.05, depth: 7, l2_leaf_reg: 30.0, border_count: 128, rsm: 0.4, verbose: 0,
+             allow_writing_files: false}  # без папки catboost_info в корне; на модель не влияет
+
+blend: [nn, xgb, lgb, cat]               # среднее рангов с равными весами
+
+audit:
+  checks: [trunc, mats]                  # trunc — обрезка ленты, mats — матрицы против свежего пересчёта; ещё есть labels
+  trunc_rows: 10                         # 4 test, 4 val, 2 train из последнего блока
+  trunc_per_block: 3                     # ещё по 3 строки train на каждый обучающий блок, 2 из них с первых 10 минут блока
+
+# --smoke: накладывается поверх конфига. Один последний обучающий блок, по одному сиду, мало деревьев и эпох.
+smoke:
+  tag: smoke
+  train_blocks_last: 1
+  paths: {submission: data/strict/smoke/submission.csv, results: data/strict/smoke/results.json}
+  register: false                        # проба в реестр экспериментов не пишется
+  models:
+    nn: {seeds: [0], params: {epochs: 1}}
+    xgb: {seeds: [0], rounds: 50}
+    lgb: {seeds: [0], rounds: 50}
+    cat: {seeds: [0], rounds: 50}
+  audit: {checks: [trunc, mats], trunc_rows: 2, trunc_per_block: 1}

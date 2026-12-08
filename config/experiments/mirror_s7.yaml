@@ -1,0 +1,9 @@
+# Зеркало test для кандидата: сеть 1/2 + LightGBM 1/4 + XGBoost глубины 9 (6 сидов) 1/4, без CatBoost.
+base: mirror_s6.yaml
+tag: exp_mirror_s7
+compare_to: exp_mirror_s6
+models:
+  xgb:
+    seeds: [0, 1, 2, 3, 4, 5]
+    params: {max_depth: 9, min_child_weight: 80}
+blend: {nn: 2, lgb: 1, xgb: 1}

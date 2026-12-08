@@ -1,0 +1,3 @@
+phase,case,fold,seed,trees,auc,logloss,fit_rows,held_rows,columns,seconds
+refit,wide_extended,V,1701,295,0.6660186071226346,0.30032616015932423,1072537,200000,222,198.3
+refit,wide_extended,V,1701,400,0.6665335120540059,0.3002452916640163,1072537,200000,222,198.4

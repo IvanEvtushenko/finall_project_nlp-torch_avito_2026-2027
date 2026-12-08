@@ -1,0 +1,192 @@
+{
+ "stage1": {
+  "+hist/E16/e2": 0.64785,
+  "+hist/E16/e3": 0.64896,
+  "+hist/E16/e4": 0.64881,
+  "+feed/E16/e2": 0.64823,
+  "+feed/E16/e3": 0.64951,
+  "+feed/E16/e4": 0.64999,
+  "+both/E16/e2": 0.64813,
+  "+both/E16/e3": 0.64946,
+  "+both/E16/e4": 0.64961,
+  "+hist/V/e2": 0.65595,
+  "+hist/V/e3": 0.65515,
+  "+hist/V/e4": 0.65434,
+  "+feed/V/e2": 0.65547,
+  "+feed/V/e3": 0.65479,
+  "+feed/V/e4": 0.65328,
+  "+both/V/e2": 0.65574,
+  "+both/V/e3": 0.65512,
+  "+both/V/e4": 0.65404
+ },
+ "stage2": {
+  "база/V8": {
+   "auc_mean_pred": 0.65285,
+   "auc_by_seed": [
+    0.65205,
+    0.65202,
+    0.65231
+   ],
+   "sec_per_seed": 5.1,
+   "epochs": 4
+  },
+  "+hist/V8": {
+   "auc_mean_pred": 0.65293,
+   "auc_by_seed": [
+    0.65164,
+    0.65212,
+    0.65206
+   ],
+   "sec_per_seed": 5.4,
+   "epochs": 3
+  },
+  "+feed/V8": {
+   "auc_mean_pred": 0.65215,
+   "auc_by_seed": [
+    0.65089,
+    0.65197,
+    0.65089
+   ],
+   "sec_per_seed": 4.6,
+   "epochs": 3
+  },
+  "+both/V8": {
+   "auc_mean_pred": 0.65217,
+   "auc_by_seed": [
+    0.65027,
+    0.65171,
+    0.65116
+   ],
+   "sec_per_seed": 7.8,
+   "epochs": 3
+  },
+  "база/E16": {
+   "auc_mean_pred": 0.65071,
+   "auc_by_seed": [
+    0.64987,
+    0.6504,
+    0.6499
+   ],
+   "sec_per_seed": 3.4,
+   "epochs": 4
+  },
+  "+hist/E16": {
+   "auc_mean_pred": 0.65013,
+   "auc_by_seed": [
+    0.64894,
+    0.64935,
+    0.64902
+   ],
+   "sec_per_seed": 4.4,
+   "epochs": 3
+  },
+  "+feed/E16": {
+   "auc_mean_pred": 0.65013,
+   "auc_by_seed": [
+    0.64951,
+    0.64945,
+    0.64896
+   ],
+   "sec_per_seed": 4.6,
+   "epochs": 3
+  },
+  "+both/E16": {
+   "auc_mean_pred": 0.65036,
+   "auc_by_seed": [
+    0.64949,
+    0.64973,
+    0.64874
+   ],
+   "sec_per_seed": 6.6,
+   "epochs": 3
+  },
+  "база/V": {
+   "auc_mean_pred": 0.65575,
+   "auc_by_seed": [
+    0.65437,
+    0.65475,
+    0.65538
+   ],
+   "sec_per_seed": 7.6,
+   "epochs": 4
+  },
+  "+hist/V": {
+   "auc_mean_pred": 0.65661,
+   "auc_by_seed": [
+    0.65515,
+    0.6558,
+    0.65524
+   ],
+   "sec_per_seed": 9.5,
+   "epochs": 3
+  },
+  "+feed/V": {
+   "auc_mean_pred": 0.65625,
+   "auc_by_seed": [
+    0.65478,
+    0.65555,
+    0.65506
+   ],
+   "sec_per_seed": 8.9,
+   "epochs": 3
+  },
+  "+both/V": {
+   "auc_mean_pred": 0.6563,
+   "auc_by_seed": [
+    0.65512,
+    0.65511,
+    0.65493
+   ],
+   "sec_per_seed": 7.8,
+   "epochs": 3
+  }
+ },
+ "epochs": {
+  "база": 4,
+  "+hist": 3,
+  "+feed": 3,
+  "+both": 3
+ },
+ "v8": {
+  "best": "+hist",
+  "gain": 8e-05,
+  "spearman_vs_base": 0.9877,
+  "rank_blend": {
+   "0.3": 0.65322,
+   "0.5": 0.6533,
+   "0.7": 0.65325
+  }
+ },
+ "ctrl": {
+  "stage1/E16/e2": 0.64752,
+  "stage1/E16/e3": 0.64916,
+  "stage1/E16/e4": 0.64989,
+  "stage1/V/e2": 0.65583,
+  "stage1/V/e3": 0.65526,
+  "stage1/V/e4": 0.65436,
+  "база e3/V8": {
+   "auc_mean_pred": 0.65269,
+   "auc_by_seed": [
+    0.65203,
+    0.65231,
+    0.65178
+   ]
+  },
+  "база e3/E16": {
+   "auc_mean_pred": 0.64994,
+   "auc_by_seed": [
+    0.64917,
+    0.6495,
+    0.64919
+   ]
+  },
+  "база e3/V": {
+   "auc_mean_pred": 0.65599,
+   "auc_by_seed": [
+    0.65527,
+    0.65549,
+    0.65489
+   ]
+  }
+ }
+}

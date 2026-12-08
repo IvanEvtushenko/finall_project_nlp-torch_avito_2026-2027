@@ -1,0 +1,223 @@
+input,group,kept,reason
+price,organizer,True,(а) поле самой строки
+delivery_available,organizer,True,(а) поле самой строки
+image_count,organizer,True,(а) поле самой строки
+has_image,organizer,True,(а) поле самой строки
+seller_rating,organizer,True,(а) поле самой строки
+seller_reviews,organizer,True,(а) поле самой строки
+seller_is_pro,organizer,True,(а) поле самой строки
+hour,organizer,True,(а) поле самой строки
+history_count,organizer,True,(а) поле самой строки
+category,organizer,True,(а) поле самой строки
+subcategory,organizer,True,(а) поле самой строки
+brand,organizer,True,(а) поле самой строки
+color,organizer,True,(а) поле самой строки
+size,organizer,True,(а) поле самой строки
+shoe_size,organizer,True,(а) поле самой строки
+material,organizer,True,(а) поле самой строки
+materials,organizer,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+condition,organizer,True,(а) поле самой строки
+condition_clothing,organizer,True,(а) поле самой строки
+condition_furniture,organizer,True,(а) поле самой строки
+audience,organizer,True,(а) поле самой строки
+availability,organizer,True,(а) поле самой строки
+season,organizer,True,(а) поле самой строки
+product_type,organizer,True,(а) поле самой строки
+product_kind,organizer,True,(а) поле самой строки
+clothing_kind,organizer,True,(а) поле самой строки
+listing_kind,organizer,True,(а) поле самой строки
+sale_kind,organizer,True,(а) поле самой строки
+shoe_kind_women,organizer,True,(а) поле самой строки
+shoe_kind_men,organizer,True,(а) поле самой строки
+bag_kind,organizer,True,(а) поле самой строки
+lighting_kind,organizer,True,(а) поле самой строки
+user_prior_show_count,ivan_history,True,(б) показы ключа в строго более ранние минуты (cumsum минус текущая минута)
+user_minutes_since_last_show,ivan_history,True,(б) разница с предыдущей отличной минутой ключа
+item_prior_show_count,ivan_history,True,(б) показы ключа в строго более ранние минуты (cumsum минус текущая минута)
+item_minutes_since_last_show,ivan_history,True,(б) разница с предыдущей отличной минутой ключа
+user_item_prior_show_count,ivan_history,True,(б) показы ключа в строго более ранние минуты (cumsum минус текущая минута)
+user_item_minutes_since_last_show,ivan_history,True,(б) разница с предыдущей отличной минутой ключа
+session_prior_show_count,ivan_history,True,(б) показы ключа в строго более ранние минуты (cumsum минус текущая минута)
+session_minutes_since_last_show,ivan_history,True,(б) разница с предыдущей отличной минутой ключа
+user_category_prior_show_count,ivan_history,True,(б) показы ключа в строго более ранние минуты (cumsum минус текущая минута)
+user_category_minutes_since_last_show,ivan_history,True,(б) разница с предыдущей отличной минутой ключа
+request_show_count,ivan_history,False,ЗАПРЕЩЁН: размер текущего запроса (строки той же минуты)
+session_prior_request_count,ivan_history,True,(б) число запросов сессии в более ранние минуты
+session_age_minutes,denis_derived,True,"(а,б) минута строки минус первая минута сессии"
+user_item_recent_repeat_same_session,denis_derived,True,(б) пара была в этой сессии 1-4 минуты назад
+history_same_item_count,denis_derived,True,(г) выданная история устройства
+history_same_category_count,denis_derived,True,(г) выданная история устройства
+history_same_brand_category_count,denis_derived,True,(г) выданная история устройства
+item_prior_ctr,ivan_history,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+item_prior_click_count,ivan_history,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_prior_ctr,ivan_history,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_prior_click_count,ivan_history,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_item_prior_ctr,ivan_history,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_item_prior_click_count,ivan_history,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_item_prior_no_click_count,denis_derived,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_category_prior_ctr,ivan_history,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_category_prior_click_count,ivan_history,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+item_decay_ctr,denis_derived,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+brand_category_decay_ctr,denis_derived,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_item_minutes_since_last_click,denis_derived,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_item_minutes_since_last_no_click,denis_derived,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_minutes_since_last_click,denis_derived,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_category_minutes_since_last_interaction,denis_derived,True,"(в,г) последний клик в категории до начала блока или просмотр в истории; метки до начала блока (для V только train, для T3 train до 16:00)"
+user_item_shows_since_last_known_click,denis_derived,True,"(в) счётчики и CTR по меткам, замороженным на начало блока; метки до начала блока (для V только train, для T3 train до 16:00)"
+als_plain_updated_items_updated_users_snapshot,denis_derived,True,"(б,в,г) ALS на истории, прошлых показах и кликах; снимок на начало блока, метки до начала блока (для V только train, для T3 train до 16:00)"
+prev_rows,prior,True,(б) предыдущая минута сессии
+prev_requests,prior,True,(б) предыдущая минута сессии
+prev_category_share,prior,True,(б) предыдущая минута сессии
+prev_pair_seen,prior,True,(б) предыдущая минута сессии
+peer_repeat_share,prior,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: доля повторов среди соседей
+hist_price_n,prior,True,"(а,г) цена строки против цен в выданной истории"
+hist_price_log_ratio,prior,True,"(а,г) цена строки против цен в выданной истории"
+text_view_mean,vector,True,(г) векторы объявления против выданной истории
+image_view_mean,vector,True,(г) векторы объявления против выданной истории
+text_unique_mean,vector,True,(г) векторы объявления против выданной истории
+image_unique_mean,vector,True,(г) векторы объявления против выданной истории
+text_profile_age_hours,vector,True,(г) векторы объявления против выданной истории
+image_profile_age_hours,vector,True,(г) векторы объявления против выданной истории
+item_past_share_quick,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+item_past_share_same_min_pair,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+item_past_share_single,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+item_past_share_ever_repeat,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+device_past_share_quick,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+device_past_share_same_min_pair,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+device_past_share_single,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+device_past_share_ever_repeat,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+user_category_past_share_quick,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+user_category_past_share_same_min_pair,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+user_category_past_share_single,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+user_category_past_share_ever_repeat,echo,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+pair_last_min_rows,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+pair_last_min_requests,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+pair_last_min_smallest,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+pair_last_min_largest,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+pair_earlier_min_twice_share,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+pair_earlier_min_small_share,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+pair_earlier_min_quick_return_share,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+pair_gap_before_last_min,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+session_last_min_rows,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+session_last_min_requests,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+session_last_min_smallest,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+session_last_min_largest,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+session_earlier_min_twice_share,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+session_earlier_min_small_share,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+session_earlier_min_quick_return_share,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+session_gap_before_last_min,transition,True,"(б) доли по прошлым завершённым минутам ключа, без меток"
+pair_last_size_difference,transition,False,ЗАПРЕЩЁН: размер текущего запроса минус прошлый минимум пары
+session_last_size_difference,transition,False,ЗАПРЕЩЁН: размер текущего запроса минус прошлый минимум сессии
+peer_average_quick,request,False,ЗАПРЕЩЁН: статистика других строк текущего запроса
+peer_average_ever_repeat,request,False,ЗАПРЕЩЁН: статистика других строк текущего запроса
+peer_average_delivery_available,request,False,ЗАПРЕЩЁН: статистика других строк текущего запроса
+peer_average_seller_is_pro,request,False,ЗАПРЕЩЁН: статистика других строк текущего запроса
+peer_average_image_count,request,False,ЗАПРЕЩЁН: статистика других строк текущего запроса
+peer_other_subcats,request,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: число других подкатегорий
+same_subcat_peer_fraction,request,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: доля соседей той же подкатегории
+request_single_share_contrast,request,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее по запросу минус своё
+context_ctr_place,rates,False,"ЗАПРЕЩЁН: CTR train по ключу, в котором есть размер текущего запроса (shape)"
+context_n_place,rates,False,"ЗАПРЕЩЁН: CTR train по ключу, в котором есть размер текущего запроса (shape)"
+context_ctr_item_shape,rates,False,"ЗАПРЕЩЁН: CTR train по ключу, в котором есть размер текущего запроса (shape)"
+context_n_item_shape,rates,False,"ЗАПРЕЩЁН: CTR train по ключу, в котором есть размер текущего запроса (shape)"
+context_ctr_item_state,rates,True,"(б,в) доли по прошлым завершённым минутам ключа; состояние объявления считается по меткам"
+context_n_item_state,rates,True,"(б,в) доли по прошлым завершённым минутам ключа; состояние объявления считается по меткам"
+context_ctr_user_shape,rates,False,"ЗАПРЕЩЁН: CTR train по ключу, в котором есть размер текущего запроса (shape)"
+context_n_user_shape,rates,False,"ЗАПРЕЩЁН: CTR train по ключу, в котором есть размер текущего запроса (shape)"
+context_ctr_intent,rates,False,"ЗАПРЕЩЁН: CTR train по ключу, в котором есть размер текущего запроса (shape)"
+context_n_intent,rates,False,"ЗАПРЕЩЁН: CTR train по ключу, в котором есть размер текущего запроса (shape)"
+context_ctr_newness,rates,False,"ЗАПРЕЩЁН: CTR train по ключу, в котором есть размер текущего запроса (shape)"
+context_n_newness,rates,False,"ЗАПРЕЩЁН: CTR train по ключу, в котором есть размер текущего запроса (shape)"
+profile_subcategory_prior_count,facet,True,"(б) прошлые минуты пользователя по подкатегории, бренду, ценовому ярусу"
+profile_subcategory_prior_gap,facet,True,"(б) прошлые минуты пользователя по подкатегории, бренду, ценовому ярусу"
+profile_subcategory_prior_share,facet,True,"(б) прошлые минуты пользователя по подкатегории, бренду, ценовому ярусу"
+profile_brand_prior_count,facet,True,"(б) прошлые минуты пользователя по подкатегории, бренду, ценовому ярусу"
+profile_brand_prior_gap,facet,True,"(б) прошлые минуты пользователя по подкатегории, бренду, ценовому ярусу"
+profile_brand_prior_share,facet,True,"(б) прошлые минуты пользователя по подкатегории, бренду, ценовому ярусу"
+profile_price_tier_prior_count,facet,True,"(б) прошлые минуты пользователя по подкатегории, бренду, ценовому ярусу"
+profile_price_tier_prior_gap,facet,True,"(б) прошлые минуты пользователя по подкатегории, бренду, ценовому ярусу"
+profile_price_tier_prior_share,facet,True,"(б) прошлые минуты пользователя по подкатегории, бренду, ценовому ярусу"
+peer_item_prior_ctr_mean,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_item_prior_ctr_gap,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_item_decay_ctr_mean,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_item_decay_ctr_gap,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_item_prior_show_count_mean,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_item_prior_show_count_gap,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_user_item_prior_show_count_mean,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_user_item_prior_show_count_gap,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_history_same_item_count_mean,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_history_same_item_count_gap,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_history_same_category_count_mean,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_history_same_category_count_gap,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_als_plain_updated_items_updated_users_snapshot_mean,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+peer_als_plain_updated_items_updated_users_snapshot_gap,peerrank,False,ЗАПРЕЩЁН: статистика других строк текущего запроса: среднее соседей и разница с ним
+hc_unique,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+hc_days,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+hc_last5,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+hs_last5,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+hc_repeat_fraction,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+hs_share,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+hb_share,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+hi_best_rank,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+hc_best_rank,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+h_unique,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+h_active_days,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+hc_spread_hours,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+h_top_category_share,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+graph_item_users,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+graph_edge_fraction,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+graph_co_sum,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+graph_cos_max,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+graph_cos_mean,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+graph_neighbor_rarity,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+graph_pop_vs_recent,history,True,"(г) своя история; graph_* - со-просмотры в историях устройств, замеченных до начала блока (б,г)"
+nbr_ctr,graph,True,"(б,в,г) метки train до начала блока, разнесённые по графу историй"
+nbr_ctr_excess,graph,True,"(б,в,г) метки train до начала блока, разнесённые по графу историй"
+nbr_label_mass,graph,True,"(б,в,г) метки train до начала блока, разнесённые по графу историй"
+hist_pop_per_exposure,graph,True,"(б,в,г) метки train до начала блока, разнесённые по графу историй"
+hist_item_log_users,graph,True,"(б,в,г) метки train до начала блока, разнесённые по графу историй"
+past_item_log_shows,graph,True,"(б,в,г) метки train до начала блока, разнесённые по графу историй"
+hist_vs_subcat_share,graph,True,"(б,в,г) метки train до начала блока, разнесённые по графу историй"
+nbr_blend_item_ctr,graph,True,"(б,в,г) метки train до начала блока, разнесённые по графу историй"
+item_log_n_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+item_credit_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+item_return_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+item_simultaneous_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+item_log_n_180,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+item_credit_180,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+item_return_180,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+item_simultaneous_180,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+user_log_n_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+user_credit_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+user_return_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+user_simultaneous_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+session_log_n_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+session_credit_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+session_return_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+session_simultaneous_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+usercat_log_n_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+usercat_credit_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+usercat_return_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+usercat_simultaneous_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+pair_log_n_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+pair_credit_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+pair_return_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+pair_simultaneous_0,feedback,True,"(б) показы ключа с минутой <= t-5 и их исход за 1-4 минуты, всё строго до t"
+item_slate_log_n_0,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+item_slate_credit_0,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+item_slate_return_0,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+item_slate_simultaneous_0,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+subcat_slate_log_n_180,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+subcat_slate_credit_180,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+subcat_slate_return_180,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+subcat_slate_simultaneous_180,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+subcat_slate_log_n_720,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+subcat_slate_credit_720,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+subcat_slate_return_720,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+subcat_slate_simultaneous_720,feedback,False,ЗАПРЕЩЁН: ключ содержит размер текущего запроса (slate)
+item_id,organizer,True,(а) поле самой строки
+text_rate,semantic,True,"(в,г) гребневая регрессия CTR по векторам; метки до начала блока (для V только train, для T3 train до 16:00)"
+image_rate,semantic,True,"(в,г) гребневая регрессия CTR по векторам; метки до начала блока (для V только train, для T3 train до 16:00)"
+joint_rate,semantic,True,"(в,г) гребневая регрессия CTR по векторам; метки до начала блока (для V только train, для T3 train до 16:00)"
+joint_strong,semantic,True,"(в,г) гребневая регрессия CTR по векторам; метки до начала блока (для V только train, для T3 train до 16:00)"
+content_item_posterior,semantic,True,"(в,г) гребневая регрессия CTR по векторам; метки до начала блока (для V только train, для T3 train до 16:00)"

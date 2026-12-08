@@ -1,0 +1,42 @@
+[   7.0s] data (1472537, 51) stream (1472537, 65) A 32
+[   7.5s] событий 1472537 устройств с историей 152657 доля повторов пары 0.0192
+[   8.0s] PCA text: объявлений в обучении PCA 94636, доля дисперсии 0.478
+[   8.9s] PCA img: объявлений в обучении PCA 94636, доля дисперсии 0.539
+[  19.6s] матрицы готовы {'E16': (274423, 269481, 198), 'V': (540901, 200000, 198), 'V8': (540901, 140438, 198)}
+[ 157.7s] E16 train (274423, 525) eval (269481, 525) чисел 175 категорий ['category_code', 'subcategory_code', 'product_kind_code', 'clothing_kind_code', 'listing_kind_code', 'sale_kind_code', 'condition_clothing_code', 'condition_furniture_code', 'color_code', 'availability_code', 'shoe_size_code', 'size_code', 'brand_code', 'audience_code', 'shoe_kind_women_code', 'shoe_kind_men_code', 'bag_kind_code', 'material_code', 'product_type_code', 'materials_code', 'lighting_kind_code', 'season_code', 'condition_code'] строк с историей: train 0.372 строк с лентой: train 0.517
+[ 162.5s] этап 1 +hist E16 эпох 2 AUC 0.64785 4.7s
+[ 166.1s] этап 1 +hist E16 эпох 3 AUC 0.64896 3.7s
+[ 171.0s] этап 1 +hist E16 эпох 4 AUC 0.64881 4.8s
+[ 173.9s] этап 1 +feed E16 эпох 2 AUC 0.64823 2.9s
+[ 177.0s] этап 1 +feed E16 эпох 3 AUC 0.64951 3.1s
+[ 181.1s] этап 1 +feed E16 эпох 4 AUC 0.64999 4.1s
+[ 184.7s] этап 1 +both E16 эпох 2 AUC 0.64813 3.6s
+[ 189.8s] этап 1 +both E16 эпох 3 AUC 0.64946 5.1s
+[ 196.2s] этап 1 +both E16 эпох 4 AUC 0.64961 6.4s
+[ 199.5s] V train (540901, 525) eval (200000, 525) чисел 175 категорий ['category_code', 'subcategory_code', 'product_kind_code', 'clothing_kind_code', 'listing_kind_code', 'sale_kind_code', 'condition_clothing_code', 'condition_furniture_code', 'color_code', 'availability_code', 'shoe_size_code', 'size_code', 'brand_code', 'audience_code', 'shoe_kind_women_code', 'shoe_kind_men_code', 'bag_kind_code', 'material_code', 'product_type_code', 'materials_code', 'lighting_kind_code', 'season_code', 'condition_code'] строк с историей: train 0.366 строк с лентой: train 0.534
+[ 204.2s] этап 1 +hist V эпох 2 AUC 0.65595 4.7s
+[ 211.0s] этап 1 +hist V эпох 3 AUC 0.65515 6.8s
+[ 220.1s] этап 1 +hist V эпох 4 AUC 0.65434 9.1s
+[ 224.9s] этап 1 +feed V эпох 2 AUC 0.65547 4.9s
+[ 232.1s] этап 1 +feed V эпох 3 AUC 0.65479 7.1s
+[ 241.3s] этап 1 +feed V эпох 4 AUC 0.65328 9.3s
+[ 248.2s] этап 1 +both V эпох 2 AUC 0.65574 6.9s
+[ 258.6s] этап 1 +both V эпох 3 AUC 0.65512 10.4s
+[ 272.2s] этап 1 +both V эпох 4 AUC 0.65404 13.5s
+[ 272.2s] эпохи {'база': 4, '+hist': 3, '+feed': 3, '+both': 3}
+[ 275.3s] V8 train (540901, 525) eval (140438, 525) чисел 175 категорий ['category_code', 'subcategory_code', 'product_kind_code', 'clothing_kind_code', 'listing_kind_code', 'sale_kind_code', 'condition_clothing_code', 'condition_furniture_code', 'color_code', 'availability_code', 'shoe_size_code', 'size_code', 'brand_code', 'audience_code', 'shoe_kind_women_code', 'shoe_kind_men_code', 'bag_kind_code', 'material_code', 'product_type_code', 'materials_code', 'lighting_kind_code', 'season_code', 'condition_code'] строк с историей: train 0.366 строк с лентой: train 0.534
+[ 290.6s] этап 2 база V8 {'auc_mean_pred': 0.65285, 'auc_by_seed': [0.65205, 0.65202, 0.65231], 'sec_per_seed': 5.1, 'epochs': 4}
+[ 306.9s] этап 2 +hist V8 {'auc_mean_pred': 0.65293, 'auc_by_seed': [0.65164, 0.65212, 0.65206], 'sec_per_seed': 5.4, 'epochs': 3}
+[ 320.9s] этап 2 +feed V8 {'auc_mean_pred': 0.65215, 'auc_by_seed': [0.65089, 0.65197, 0.65089], 'sec_per_seed': 4.6, 'epochs': 3}
+[ 344.4s] этап 2 +both V8 {'auc_mean_pred': 0.65217, 'auc_by_seed': [0.65027, 0.65171, 0.65116], 'sec_per_seed': 7.8, 'epochs': 3}
+[ 348.2s] E16 train (274423, 525) eval (269481, 525) чисел 175 категорий ['category_code', 'subcategory_code', 'product_kind_code', 'clothing_kind_code', 'listing_kind_code', 'sale_kind_code', 'condition_clothing_code', 'condition_furniture_code', 'color_code', 'availability_code', 'shoe_size_code', 'size_code', 'brand_code', 'audience_code', 'shoe_kind_women_code', 'shoe_kind_men_code', 'bag_kind_code', 'material_code', 'product_type_code', 'materials_code', 'lighting_kind_code', 'season_code', 'condition_code'] строк с историей: train 0.372 строк с лентой: train 0.517
+[ 358.8s] этап 2 база E16 {'auc_mean_pred': 0.65071, 'auc_by_seed': [0.64987, 0.6504, 0.6499], 'sec_per_seed': 3.4, 'epochs': 4}
+[ 372.1s] этап 2 +hist E16 {'auc_mean_pred': 0.65013, 'auc_by_seed': [0.64894, 0.64935, 0.64902], 'sec_per_seed': 4.4, 'epochs': 3}
+[ 386.1s] этап 2 +feed E16 {'auc_mean_pred': 0.65013, 'auc_by_seed': [0.64951, 0.64945, 0.64896], 'sec_per_seed': 4.6, 'epochs': 3}
+[ 405.9s] этап 2 +both E16 {'auc_mean_pred': 0.65036, 'auc_by_seed': [0.64949, 0.64973, 0.64874], 'sec_per_seed': 6.6, 'epochs': 3}
+[ 409.8s] V train (540901, 525) eval (200000, 525) чисел 175 категорий ['category_code', 'subcategory_code', 'product_kind_code', 'clothing_kind_code', 'listing_kind_code', 'sale_kind_code', 'condition_clothing_code', 'condition_furniture_code', 'color_code', 'availability_code', 'shoe_size_code', 'size_code', 'brand_code', 'audience_code', 'shoe_kind_women_code', 'shoe_kind_men_code', 'bag_kind_code', 'material_code', 'product_type_code', 'materials_code', 'lighting_kind_code', 'season_code', 'condition_code'] строк с историей: train 0.366 строк с лентой: train 0.534
+[ 432.6s] этап 2 база V {'auc_mean_pred': 0.65575, 'auc_by_seed': [0.65437, 0.65475, 0.65538], 'sec_per_seed': 7.6, 'epochs': 4}
+[ 461.2s] этап 2 +hist V {'auc_mean_pred': 0.65661, 'auc_by_seed': [0.65515, 0.6558, 0.65524], 'sec_per_seed': 9.5, 'epochs': 3}
+[ 488.0s] этап 2 +feed V {'auc_mean_pred': 0.65625, 'auc_by_seed': [0.65478, 0.65555, 0.65506], 'sec_per_seed': 8.9, 'epochs': 3}
+[ 511.6s] этап 2 +both V {'auc_mean_pred': 0.6563, 'auc_by_seed': [0.65512, 0.65511, 0.65493], 'sec_per_seed': 7.8, 'epochs': 3}
+[ 511.8s] V8 {'best': '+hist', 'gain': 8e-05, 'spearman_vs_base': 0.9877, 'rank_blend': {'0.3': 0.65322, '0.5': 0.6533, '0.7': 0.65325}}

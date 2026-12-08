@@ -1,11 +1,12 @@
-# Датасет и всё, что из него получено, в git не кладём
-data/
+# Данные и кеш экспериментов
+/data/*
+!/data/.gitkeep
 *.parquet
 *.npy
 *.csv
 *.zip
-stand/cache/
-stand/feats/
+scratch/cache/
+scratch/feats/
 
 # Окружение и мусор
 .venv/

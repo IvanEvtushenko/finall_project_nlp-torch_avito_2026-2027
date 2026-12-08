@@ -1,0 +1,57 @@
+[   5.1s] входы команды без меток: 109
+[  10.8s] data (1472537, 51) stream (1472537, 65) A 32
+[ 188.3s] сборка: база s6, до 800 деревьев V8  колонок 313  AUC@200/300/400 = 0.65456 / 0.65560 / 0.65603   по сидам@300 [0.6556, 0.65559]
+[ 367.8s] сборка: база s6, до 800 деревьев V   колонок 313  AUC@200/300/400 = 0.65989 / 0.66079 / 0.66114   по сидам@300 [0.66053, 0.66104]
+[ 367.9s]   сборка: база s6, до 800 деревьев V8: строк 995748, кривая {"100": 0.65173, "200": 0.65456, "300": 0.6556, "400": 0.65603, "500": 0.65625, "600": 0.65636, "700": 0.65635, "800": 0.65631}
+[ 367.9s]   сборка: база s6, до 800 деревьев V: строк 995748, кривая {"100": 0.65747, "200": 0.65989, "300": 0.66079, "400": 0.66114, "500": 0.66126, "600": 0.66127, "700": 0.66115, "800": 0.66111}
+[ 435.7s]   полные векторы, граница 480: корреляция прогноза с долей кликов (от 50 показов) 0.108
+[ 510.0s]   полные векторы, граница 960: корреляция прогноза с долей кликов (от 50 показов) 0.435
+[ 602.9s]   полные векторы, граница 1440: корреляция прогноза с долей кликов (от 50 показов) 0.519
+[ 678.5s]   полные векторы, граница 1920: корреляция прогноза с долей кликов (от 50 показов) 0.525
+[ 782.1s]   полные векторы, граница 2400: корреляция прогноза с долей кликов (от 50 показов) 0.551
+[ 887.4s]   полные векторы, граница 2400: корреляция прогноза с долей кликов (от 50 показов) 0.551
+[1058.8s] сборка: + полные векторы     V8  колонок 319  AUC@200/300/400 = 0.65459 / 0.65552 / 0.65604   по сидам@300 [0.65549, 0.65556]
+[1139.3s]   полные векторы, граница 2880: корреляция прогноза с долей кликов (от 50 показов) 0.559
+[1241.5s] сборка: + полные векторы     V   колонок 319  AUC@200/300/400 = 0.66002 / 0.66090 / 0.66131   по сидам@300 [0.66104, 0.66076]
+[1241.5s]   сборка: + полные векторы V8: строк 995748, кривая {"100": 0.65177, "200": 0.65459, "300": 0.65552, "400": 0.65604, "500": 0.65633, "600": 0.65639, "700": 0.65637, "800": 0.65634}
+[1241.5s]   сборка: + полные векторы V: строк 995748, кривая {"100": 0.65752, "200": 0.66002, "300": 0.6609, "400": 0.66131, "500": 0.66151, "600": 0.66148, "700": 0.66138, "800": 0.66133}
+[1243.8s]   сборка: + первые 8 часов: не посчиталось
+ = D.matrix(train_blocks(fold), use=use, block_feats=bf)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/run.py", line 70, in matrix
+    f = fn(self, blocks)
+        ^^^^^^^^^^^^^^^^
+  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/harness.py", line 82, in graph_item
+    return feats3.graph_feats(D, blocks)[list(feats3.ITEM)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 145, in graph_feats
+    f = one_block(D, gb, b0, b1, cut, pool)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 108, in one_block
+    co = lookup(C, NI, cand, h) - s[pidx]                   # совместные просмотры без самого устройства
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 59, in lookup
+    return np.where(keys[pos] == q, C.data[pos], 0.0)
+                    ~~~~^^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0
+
+[1244.6s]   сборка: + полные векторы + первые 8 часов: не посчиталось
+ = D.matrix(train_blocks(fold), use=use, block_feats=bf)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/run.py", line 70, in matrix
+    f = fn(self, blocks)
+        ^^^^^^^^^^^^^^^^
+  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/harness.py", line 82, in graph_item
+    return feats3.graph_feats(D, blocks)[list(feats3.ITEM)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 145, in graph_feats
+    f = one_block(D, gb, b0, b1, cut, pool)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 108, in one_block
+    co = lookup(C, NI, cand, h) - s[pidx]                   # совместные просмотры без самого устройства
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 59, in lookup
+    return np.where(keys[pos] == q, C.data[pos], 0.0)
+                    ~~~~^^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0
+

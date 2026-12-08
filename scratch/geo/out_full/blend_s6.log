@@ -1,0 +1,13 @@
+--- V8: n = 140438
+  s6:nn            AUC 0.65695
+  s6:xgb           AUC 0.65646
+  s6:lgb           AUC 0.65711
+  s6:cat           AUC 0.65562
+  среднее рангов   AUC 0.65769
+--- V: n = 200000
+  s6:nn            AUC 0.66183
+  s6:xgb           AUC 0.66148
+  s6:lgb           AUC 0.66188
+  s6:cat           AUC 0.66064
+  среднее рангов   AUC 0.66257
+записан /home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/out_full/submission_full.csv | строк 200000 | диапазон 0.00336 0.85716 | средний прогноз 0.0924
