@@ -6,6 +6,7 @@
     python -m src.strict.pipeline --config config/strict.yaml --smoke          # малые модели, проход за минуты
     python -m src.strict.pipeline --config config/strict.yaml --stage lgb,blend    # только эти этапы (и недостающее до них)
     python -m src.strict.pipeline --config config/strict.yaml --force lgb      # пересчитать этап, даже если он готов
+    python -m src.strict.pipeline --config config/strict.yaml --predict        # без обучения: прогноз из сохранённых моделей
     python -m src.strict.pipeline --config config/experiments/lgb_leaves127.yaml   # эксперимент поверх strict.yaml
 
 Этапы: cache, team, matrices, lgb, xgb, nn, cat (models — все четыре), blend, audit.
@@ -13,6 +14,7 @@
 и ключа (с моментом расчёта) этапа выше. Поменяли параметры LightGBM — новый ключ только у lgb, остальное берётся
 готовым, смесь считается всегда (секунды). Поменяли семейства — новый ключ у матриц и всего ниже. --force <этап>
 пересчитывает этап на месте; этапы ниже получают новый ключ и тоже пересчитываются.
+Обученные модели лежат в paths.stages/<модель>/<ключ>/models; --predict пересчитывает по ним прогнозы и смесь.
 Модели на карте (xgb, nn) идут отдельным процессом параллельно с lgb и cat на процессоре; lgb и cat — друг за другом.
 Каждый завершённый прогон со смесью дописывает строки в results/pipeline_runs.csv и пересобирает results/experiments.csv.
 """
@@ -248,6 +250,7 @@ def main():
     ap.add_argument("--force", default="", help="этапы через запятую, которые пересчитать, даже если готовы (all — все)")
     ap.add_argument("--smoke", action="store_true", help="малые модели и один обучающий блок (раздел smoke конфига)")
     ap.add_argument("--set", action="append", default=[], help="переопределить ключ: --set models.lgb.rounds=100")
+    ap.add_argument("--predict", action="store_true", help="не обучать: прогнозы из сохранённых моделей готовых этапов")
     args = ap.parse_args()
     cfg = load_config(args.config, args.smoke, args.set)
     expand = lambda s: [x for y in s.split(",") if y for x in (list(MODELS) if y == "models" else STAGES if y == "all" else [y])]
@@ -293,6 +296,11 @@ def main():
     recs = {m: st.done(m, keys[m][0]) for m in need}
     todo = [m for m in need if recs[m] is None]
     skipped += [f"{m} {keys[m][0]}" for m in need if recs[m] is not None]
+    if args.predict:
+        assert not todo, f"этапы {todo} не обучены: сначала прогон без --predict"
+        from . import models as M
+        for m in need:
+            timed(f"predict_{m}", M.repredict, m, cfg, mdir, st.root / m / keys[m][0])
     gpu_proc = None
     gpu_todo = [m for m in GPU if m in todo]
     if gpu_todo and any(m in todo for m in CPU):    # карта параллельно с процессором, отдельным процессом

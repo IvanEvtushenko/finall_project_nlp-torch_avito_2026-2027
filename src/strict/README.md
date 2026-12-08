@@ -13,6 +13,7 @@ python -m src.strict.pipeline --config config/strict.yaml --stage matrices      
 python -m src.strict.pipeline --config config/strict.yaml --stage lgb,blend       # несколько этапов (недостающее до них досчитается)
 python -m src.strict.pipeline --config config/strict.yaml --force lgb             # пересчитать готовый этап
 python -m src.strict.pipeline --config config/strict.yaml --set models.lgb.seeds=[0]   # переопределить ключ конфига
+python -m src.strict.pipeline --config config/strict.yaml --predict               # без обучения: прогноз из сохранённых моделей
 python -m src.strict.pipeline --config config/experiments/lgb_leaves127.yaml      # эксперимент поверх strict.yaml
 ```
 
@@ -32,12 +33,18 @@ python -m src.strict.pipeline --config config/experiments/lgb_leaves127.yaml    
 | --- | --- |
 | `data/strict/cache` | Кеш стенда из сырых parquet (этап `cache`) |
 | `data/strict/feats/<версия>` | Признаки по блокам: лента, история, метки, граф, доля кликов объявления. Общая для всех вариантов: файл зависит только от блока и версии логики `geo.FEATS_VERSION` |
-| `data/strict/stages/<этап>/<ключ>` | Готовые этапы: матрицы `mat_train.parquet`, `mat_<окно>_eval.parquet`; у моделей `pred_<окно>.parquet` и `auc.json`; у проверок `result.json`; везде `stage.json` с настройками этапа |
+| `data/strict/stages/<этап>/<ключ>` | Готовые этапы: матрицы `mat_train.parquet`, `mat_<окно>_eval.parquet`; у моделей `pred_<окно>.parquet`, `auc.json` и папка `models/` с обученными моделями; у проверок `result.json`; везде `stage.json` с настройками этапа |
 | `data/strict/strict_features.*` | Готовая таблица признаков команды (TM, `team.mode: table`) |
 | `data/strict/team_ws` | Рабочая копия кода команды для `team.mode: build`, таблица в `strict_compare/` |
 | `data/strict/logs` | Логи запусков |
 
 Итог прогона: файл прогноза `results/submission_strict_<тег>.csv` (200 000 строк в порядке `sample_submission.csv`) и `results/strict_<тег>.json` (AUC моделей и смеси по окнам, размеры матриц, ключи этапов, проверки правил, время). Пути по умолчанию строятся от `tag`.
+
+## Обученные модели
+
+Каждая модель каждого сида сохраняется в папке своего этапа: `data/strict/stages/<модель>/<ключ>/models/seed<сид>.<расширение>` (LightGBM `.txt`, XGBoost `.ubj`, CatBoost `.cbm`, сеть `.pt` с весами, размерами словарей и настройками). Ключи этапов итогового прогона записаны в `results/strict_s6.json`, раздел `stages`.
+
+Сразу после обучения этап считает прогноз заново из сохранённых файлов и сверяет его с прогнозом, полученным при обучении (`saved_max_diff` в `auc.json`, допуск 1e-4). Ключ `--predict` ничего не учит: читает модели готовых этапов, пересчитывает прогнозы окон, смесь и файл прогноза. Сети для прогноза нужна обучающая матрица: нормировка чисел и словари категорий пересчитываются по ней, в файл модели они не пишутся.
 
 ## Эксперименты и переиспользование этапов
 
