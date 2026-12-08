@@ -1,3 +1,4 @@
+# Итоговый конвейер src/strict ставится из src/strict/requirements.txt (см. README.md)
 numpy==2.5.3
 pandas==3.0.6
 pyarrow==26.0.0
