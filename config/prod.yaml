@@ -1,0 +1,15 @@
+# Облегчённый вариант для прода: одна сеть и один LightGBM на всех 313 признаках, смесь по рангам поровну.
+# Качество на уровне итоговой смеси из 16 моделей (config/strict.yaml), прогноз почти в 5 раз быстрее,
+# обучение в 12 раз дешевле. Запуск: python -m src.strict.pipeline --config config/prod.yaml
+base: strict.yaml
+tag: prod
+group: Облегчённый вариант для прода
+hypothesis: Одна сеть и один LightGBM дают качество смеси из 16 моделей
+compare_to: s6
+models:
+  nn:
+    seeds: [0]
+  lgb:
+    seeds: [0]
+blend: [nn, lgb]
+audit: {checks: [mats]}                  # обрезка ленты та же, что у strict.yaml

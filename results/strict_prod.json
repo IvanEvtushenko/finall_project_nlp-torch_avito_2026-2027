@@ -1,0 +1,245 @@
+{
+ "tag": "prod",
+ "config": "config/prod.yaml",
+ "families": [
+  "A",
+  "S",
+  "L",
+  "H",
+  "G",
+  "C",
+  "TM"
+ ],
+ "train_blocks": [
+  [
+   480,
+   960,
+   480
+  ],
+  [
+   960,
+   1440,
+   960
+  ],
+  [
+   1440,
+   1920,
+   1440
+  ],
+  [
+   1920,
+   2400,
+   1920
+  ],
+  [
+   2400,
+   2880,
+   2400
+  ]
+ ],
+ "windows": {
+  "V8": [
+   3360,
+   3840,
+   2400
+  ],
+  "V": [
+   2880,
+   3840,
+   2880
+  ],
+  "TEST": [
+   3840,
+   4320,
+   2880
+  ]
+ },
+ "matrices": {
+  "train": [
+   995748,
+   313
+  ],
+  "V8": [
+   140438,
+   313
+  ],
+  "V": [
+   200000,
+   313
+  ],
+  "TEST": [
+   200000,
+   313
+  ]
+ },
+ "stages": {
+  "matrices": "2a11a62f0764",
+  "nn": "c5778270e7ff",
+  "lgb": "62b062a0772e",
+  "audit": "a32a10d54f4a"
+ },
+ "models": {
+  "nn": {
+   "seeds": [
+    0
+   ],
+   "by_seed": {
+    "V8": [
+     0.65608
+    ],
+    "V": [
+     0.66148
+    ]
+   },
+   "auc": {
+    "V8": 0.6560847706970359,
+    "V": 0.6614845376656928
+   },
+   "n": {
+    "V8": 140438,
+    "V": 200000,
+    "TEST": 200000
+   },
+   "saved_models": [
+    "seed0.pt"
+   ],
+   "saved_max_diff": 0.0,
+   "sec": 24.7
+  },
+  "lgb": {
+   "seeds": [
+    0
+   ],
+   "by_seed": {
+    "V8": [
+     0.6568
+    ],
+    "V": [
+     0.66212
+    ]
+   },
+   "auc": {
+    "V8": 0.6568040898183882,
+    "V": 0.6621191073117347
+   },
+   "n": {
+    "V8": 140438,
+    "V": 200000,
+    "TEST": 200000
+   },
+   "saved_models": [
+    "seed0.txt"
+   ],
+   "saved_max_diff": 2.9797919576246557e-08,
+   "sec": 682.0
+  }
+ },
+ "skipped": [
+  "matrices 2a11a62f0764",
+  "audit a32a10d54f4a"
+ ],
+ "timing": {
+  "cache": 0.0,
+  "team": 0.0,
+  "lgb": 682.1,
+  "blend": 1.5
+ },
+ "audit": {
+  "mats": {
+   "n_train": 995748,
+   "n_train_expected": 995748,
+   "ctr_train": 0.09492361545562744,
+   "ctr_expected": 0.09492361545562744,
+   "split_of_expected": [
+    995748,
+    0,
+    0
+   ],
+   "train_rows_all_from_train": true,
+   "y_identical": true,
+   "bad_cols": [],
+   "eval_rows": 200000,
+   "eval_all_test": true,
+   "eval_y_nan": true,
+   "t_from_b0_train": [
+    0.0,
+    479.0
+   ],
+   "t_from_b0_eval": [
+    960.0,
+    1439.0
+   ],
+   "cols_not_from_SLGC_or_base": [],
+   "n_cols_h": 35,
+   "n_cols_tm": 109,
+   "stale": {
+    "eval S": [
+     65,
+     0,
+     []
+    ],
+    "eval C": [
+     6,
+     0,
+     []
+    ],
+    "eval L": [
+     60,
+     0,
+     []
+    ],
+    "eval G": [
+     6,
+     0,
+     []
+    ],
+    "train S": [
+     65,
+     0,
+     []
+    ],
+    "train L": [
+     60,
+     0,
+     []
+    ],
+    "train G": [
+     6,
+     0,
+     []
+    ],
+    "train C": [
+     6,
+     0,
+     []
+    ]
+   },
+   "stale_diffs": 0,
+   "ok": true
+  }
+ },
+ "blend": {
+  "V8": {
+   "n": 140438,
+   "nn": 0.6560847706970359,
+   "lgb": 0.6568040898183882,
+   "blend": 0.6577774957301579
+  },
+  "V": {
+   "n": 200000,
+   "nn": 0.6614845376656928,
+   "lgb": 0.6621191073117347,
+   "blend": 0.6630264285612605
+  },
+  "weights": {
+   "nn": 0.5,
+   "lgb": 0.5
+  },
+  "submission": {
+   "path": "results/submission_strict_prod.csv",
+   "rows": 200000,
+   "nan": 0,
+   "same_order_as_sample": true
+  }
+ }
+}
