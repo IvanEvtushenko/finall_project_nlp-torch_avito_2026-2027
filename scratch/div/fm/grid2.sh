@@ -1,6 +1,6 @@
 #!/bin/bash
 # Проба на всём train (сид 0) для первого замера и отбор вариантов с id и FwFM на хвосте train
-PY=/home/ivan/Desktop/MIPT_2026-2027_hw/final_project/.venv/bin/python
+PY=python
 T=scratch/div/fm/train_fm.py
 $PY $T --model fm --k 4 --l2 1e-4 --epochs 1 --seeds 0 --out fm_k4_noid
 $PY $T --model fm --tail --epochs 2 --k 4 --l2 1e-4 --ids i --out tail

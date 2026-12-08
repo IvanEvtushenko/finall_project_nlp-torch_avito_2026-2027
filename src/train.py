@@ -20,11 +20,10 @@ def main():
     parser.add_argument('--config', type=Path, default=CONFIG_PATH)
     parser.add_argument('--features', type=Path, default=DATA_DIR / 'features.parquet')
     parser.add_argument('--output', type=Path, default=DATA_DIR / 'catboost_submission.cbm')
-    parser.add_argument('--include-val', action='store_true')
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
     config = load_config(args.config)
-    blocks = config['train_blocks'] + (['V'] if args.include_val else [])
+    blocks = config['train_blocks']
     encoding = fit_target_encoding(args.features, blocks, config.get('target_encode_fields', []))
     rows, columns, categorical = configured_rows(args.features, blocks, config, encoding)
     pool = make_pool(rows, columns, categorical, config['model']['thread_count'])

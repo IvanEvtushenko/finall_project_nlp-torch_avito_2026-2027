@@ -1,11 +1,11 @@
 [   5.6s] data (1472537, 51) stream (1472537, 75) A 32
-/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats2.py:73: RuntimeWarning: Mean of empty slice
+scratch/geo/feats2.py:73: RuntimeWarning: Mean of empty slice
   smean[rows[sl]] = np.where(any_, np.nanmean(sims, 1), np.nan)
-/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats2.py:76: RuntimeWarning: Mean of empty slice
+scratch/geo/feats2.py:76: RuntimeWarning: Mean of empty slice
   stop3[rows[sl]] = np.where(any_, np.nanmean(np.where(top > -9, top, np.nan), 1), np.nan)
-/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats2.py:73: RuntimeWarning: Mean of empty slice
+scratch/geo/feats2.py:73: RuntimeWarning: Mean of empty slice
   smean[rows[sl]] = np.where(any_, np.nanmean(sims, 1), np.nan)
-/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats2.py:76: RuntimeWarning: Mean of empty slice
+scratch/geo/feats2.py:76: RuntimeWarning: Mean of empty slice
   stop3[rows[sl]] = np.where(any_, np.nanmean(np.where(top > -9, top, np.nan), 1), np.nan)
 [  16.4s] history feats (1472537, 35)
 [  17.4s] base V (995748, 169) (200000, 169)

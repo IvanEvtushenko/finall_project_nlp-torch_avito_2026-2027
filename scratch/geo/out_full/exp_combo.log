@@ -18,19 +18,19 @@
 [1243.8s]   сборка: + первые 8 часов: не посчиталось
  = D.matrix(train_blocks(fold), use=use, block_feats=bf)
                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/run.py", line 70, in matrix
+  File "scratch/geo/run.py", line 70, in matrix
     f = fn(self, blocks)
         ^^^^^^^^^^^^^^^^
-  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/harness.py", line 82, in graph_item
+  File "scratch/geo/harness.py", line 82, in graph_item
     return feats3.graph_feats(D, blocks)[list(feats3.ITEM)]
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 145, in graph_feats
+  File "scratch/geo/feats3.py", line 145, in graph_feats
     f = one_block(D, gb, b0, b1, cut, pool)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 108, in one_block
+  File "scratch/geo/feats3.py", line 108, in one_block
     co = lookup(C, NI, cand, h) - s[pidx]                   # совместные просмотры без самого устройства
          ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 59, in lookup
+  File "scratch/geo/feats3.py", line 59, in lookup
     return np.where(keys[pos] == q, C.data[pos], 0.0)
                     ~~~~^^^^^
 IndexError: index -1 is out of bounds for axis 0 with size 0
@@ -38,19 +38,19 @@ IndexError: index -1 is out of bounds for axis 0 with size 0
 [1244.6s]   сборка: + полные векторы + первые 8 часов: не посчиталось
  = D.matrix(train_blocks(fold), use=use, block_feats=bf)
                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/run.py", line 70, in matrix
+  File "scratch/geo/run.py", line 70, in matrix
     f = fn(self, blocks)
         ^^^^^^^^^^^^^^^^
-  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/harness.py", line 82, in graph_item
+  File "scratch/geo/harness.py", line 82, in graph_item
     return feats3.graph_feats(D, blocks)[list(feats3.ITEM)]
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 145, in graph_feats
+  File "scratch/geo/feats3.py", line 145, in graph_feats
     f = one_block(D, gb, b0, b1, cut, pool)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 108, in one_block
+  File "scratch/geo/feats3.py", line 108, in one_block
     co = lookup(C, NI, cand, h) - s[pidx]                   # совместные просмотры без самого устройства
          ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats3.py", line 59, in lookup
+  File "scratch/geo/feats3.py", line 59, in lookup
     return np.where(keys[pos] == q, C.data[pos], 0.0)
                     ~~~~^^^^^
 IndexError: index -1 is out of bounds for axis 0 with size 0

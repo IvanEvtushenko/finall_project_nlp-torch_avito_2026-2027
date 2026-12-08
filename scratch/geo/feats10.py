@@ -281,7 +281,7 @@ if __name__ == "__main__":
         # постановка exp_union.py: обучающие блоки G0, наши признаки + 109 признаков команды без меток, окна V8 и V
         import json
         import feats8
-        SRC = Path("/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_team_strict/strict_compare")
+        SRC = Path("../final_project_team_strict/strict_compare")
         names = json.loads((SRC / "strict_features.json").read_text())
         MOVE = ["tm_context_ctr_item_state", "tm_context_n_item_state"]
         LF = [c for c in names["label_free"] if c not in MOVE]
