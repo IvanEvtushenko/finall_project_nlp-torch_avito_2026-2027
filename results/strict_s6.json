@@ -252,7 +252,7 @@
    "blend": 0.662743609914809
   },
   "submission": {
-   "path": "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/results/submission_strict_s6.csv",
+   "path": "results/submission_strict_s6.csv",
    "rows": 200000,
    "nan": 0,
    "same_order_as_sample": true

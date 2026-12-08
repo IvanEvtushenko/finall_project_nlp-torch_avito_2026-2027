@@ -1,6 +1,6 @@
 [   8.6s] data (1472537, 51) stream (1472537, 65) A 32
 [  22.4s]   башни: объявление 912 чисел + 23 категорий, история 68, строка 131 (из них лента 33 колонок); строк с прошлыми показами 0.505
-/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/feats10.py:186: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+scratch/geo/feats10.py:186: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
 Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
   tot += float(loss) * len(j)
 [  26.4s]   башни c граница 2400: эпоха 0, строк 800347, logloss 0.3051

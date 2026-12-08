@@ -10,4 +10,4 @@
   s6:lgb           AUC 0.66188
   s6:cat           AUC 0.66064
   среднее рангов   AUC 0.66257
-записан /home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/scratch/geo/out_full/submission_full.csv | строк 200000 | диапазон 0.00336 0.85716 | средний прогноз 0.0924
+записан scratch/geo/out_full/submission_full.csv | строк 200000 | диапазон 0.00336 0.85716 | средний прогноз 0.0924
