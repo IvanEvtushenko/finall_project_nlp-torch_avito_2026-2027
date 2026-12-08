@@ -667,6 +667,64 @@ for f in ("T3", "V"):
         source=f"research/evidence/catboost_67/catboost_blends.csv [{f}/seed_average/without_request_size]",
         note="база — та же модель с размером запроса; сиды 42 и 91")
 
+# ------------------------------------------------------------------ новый участник смеси: модель другого рода (вечер 08.12)
+# Каждая строка — смесь «сеть + LightGBM + участник»: вес участника выбран на первых 8 часах val, AUC на V8.
+# Числа пишет scratch/div/member_eval.py в scratch/div/results.csv, база — scratch/div/base.json.
+DIV = ROOT / "scratch/div"
+if (DIV / "results.csv").exists():
+    DH = {
+        "seq": "Сеть на сырых векторах объявления, выданной истории и ленты без ручных счётчиков достаёт сигнал, которого нет у деревьев",
+        "fm": "Модель только из аддитивных членов и парных взаимодействий по корзинам и id (FM, FwFM, логрегрессия) добавит смеси",
+        "local": "Локальные и непараметрические оценки (соседи, аддитивная модель, ядерная регрессия) устроены иначе и добавят смеси",
+        "views": "Деревья на части семейств признаков или с другим устройством ансамбля слабо коррелируют с бустингами и добавят смеси",
+        "tabdl": "Табличная сеть другого устройства (другие эмбеддинги чисел, внимание между признаками) учит другую функцию",
+    }
+    DV = {  # имя замера: (направление, вариант, сидов, скрипт)
+        "seq_full_s0": ("seq", "сеть на последовательностях: векторы, лента, история, поля строки", 1, "seq/seq.py"),
+        "seq_pure_s0": ("seq", "сеть на последовательностях без полей строки", 1, "seq/seq.py"),
+        "seq_full_3seeds": ("seq", "сеть на последовательностях: векторы, лента, история, поля строки", 3, "seq/seq.py"),
+        "fm_k4_noid_s0": ("fm", "FM ранга 4, все поля в корзинах, без id", 1, "fm/train_fm.py"),
+        "fwfm_k4_i_drop_s0": ("fm", "FwFM ранга 4 + id объявления, без счётчиков меток", 1, "fm/train_fm.py"),
+        "fwfm_k4_i_drop_5s": ("fm", "FwFM ранга 4 + id объявления, без счётчиков меток", 5, "fm/train_fm.py"),
+        "fwfm_k4_noid_drop_5s": ("fm", "FwFM ранга 4 без id, без счётчиков меток", 5, "fm/train_fm.py"),
+        "lr_bins_3s": ("fm", "логистическая регрессия на корзинах, все поля", 3, "fm/train_fm.py"),
+        "fm_k4_i_drop_lowlr_3s": ("fm", "FM ранга 4 + id объявления, малый шаг, 3 эпохи", 3, "fm/train_fm.py"),
+        "local_gam": ("local", "аддитивная модель по корзинам (GAM)", 3, "local/gam.py"),
+        "local_knn_emb_s0": ("local", "ближайшие соседи в предпоследнем слое сети, k = 1000", 1, "local/knn.py"),
+        "local_knn_emb_3s": ("local", "ближайшие соседи в предпоследнем слое сети, k = 1000", 3, "local/knn.py"),
+        "local_knn_h1_s0": ("local", "ближайшие соседи в первом скрытом слое сети", 1, "local/knn.py"),
+        "local_knn_lgb40": ("local", "ближайшие соседи по 40 главным признакам LightGBM", 1, "local/knn.py"),
+        "local_rff_lgb40": ("local", "ядерная логрегрессия на случайных признаках Фурье по 40 главным признакам", 3, "local/rff.py"),
+        "views_va_nolab_s1": ("views", "XGBoost без признаков по меткам (244 колонки)", 1, "views/views.py"),
+        "views_vb_lab_s1": ("views", "XGBoost: поля строки, метки, прогноз доли кликов объявления (98 колонок)", 1, "views/views.py"),
+        "views_vc_content_s1": ("views", "XGBoost: поля строки, история, граф, содержимое (79 колонок)", 1, "views/views.py"),
+        "views_vd_stream_s1": ("views", "XGBoost: поля строки, лента, признаки команды (206 колонок)", 1, "views/views.py"),
+        "views_vmix_s1": ("views", "среднее рангов четырёх XGBoost на частях признаков", 1, "views/mix.py"),
+        "views_rf_s1": ("views", "случайный лес (XGBoost, 300 деревьев глубины 10)", 1, "views/views.py"),
+        "views_lgb_linear_s1": ("views", "LightGBM с линейной моделью в листьях", 1, "views/views.py"),
+        "views_lgb_linear_s3": ("views", "LightGBM с линейной моделью в листьях", 3, "views/views.py"),
+        "tabdl_ple": ("tabdl", "MLP 3×512 с кусочно-линейными эмбеддингами чисел (PLE)", 3, "tabdl/tabdl.py"),
+        "tabdl_ftt": ("tabdl", "FT-Transformer на токенах PLE, 2 слоя", 3, "tabdl/tabdl.py"),
+        "tabdl_ple_ftt": ("tabdl", "среднее рангов MLP с PLE и FT-Transformer", 3, "tabdl/combine.py"),
+    }
+    nl = j(DIV / "base.json")["NL"]["V8"]
+    c5 = lambda x: f"{float(x):+.5f}".replace(".", ",")
+    c4 = lambda x: f"{float(x):.4f}".replace(".", ",")
+    add(epoch=STRICT, group="Новый участник смеси: модель другого рода", hypothesis="База замера: смесь по рангам сети и LightGBM (вариант s6) поровну",
+        variant="сеть + LightGBM", model="смесь по рангам", seed_agg=AVG, window="V8", auc=nl, decision="база",
+        rules="да (src/strict/audit.py)", script="scratch/div/member_eval.py --base", source="scratch/div/base.json [NL/V8]")
+    for r in csv.DictReader((DIV / "results.csv").open(encoding="utf-8")):
+        d, var, seeds, script = DV[r["name"]]
+        add(epoch=STRICT, group="Новый участник смеси: модель другого рода", hypothesis=DH[d], variant=var,
+            model="смесь по рангам: сеть + LightGBM + участник", seeds=seeds, seed_agg=AVG, window="V8",
+            auc=nl + float(r["NL_gain_V8"]), base_auc=nl, decision="не взяли",
+            rules="да: обучение только на строках train, входы из матриц конвейера или с теми же границами",
+            script=f"scratch/div/{script}", source=f"scratch/div/results.csv [{r['name']}]",
+            note=(f"участник один: AUC {c4(r['auc_V8'])} на V8 и {c4(r['auc_V'])} на V; корреляция рангов с LightGBM "
+                  f"{float(r['corr_lgb']):.3f}, с сетью {float(r['corr_nn']):.3f}; вес участника {r['NL_a']}; прирост смеси "
+                  f"{c5(r['NL_gain_V8'])}, интервал 0,95 [{c5(r['NL_lo'])}; {c5(r['NL_hi'])}], парный бутстреп по пользователям; "
+                  f"на последних 8 ч val {c5(r['NL_gain_late'])}").replace("0.", "0,"))
+
 # ------------------------------------------------------------------ прогоны конвейера src/strict
 # Строки пишет сам конвейер (src/strict/pipeline.py, функция register) после каждого прогона со смесью;
 # здесь они дописываются в конец реестра как есть, номер строки ставится ниже.

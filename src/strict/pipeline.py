@@ -97,6 +97,12 @@ def configure(cfg):
     feats8.PARAMS["num_threads"] = cfg["threads"]
 
 
+def blend_weights(cfg):
+    """Состав смеси из конфига: список моделей (веса равные) или словарь {модель: вес}; вес 0 — модель не входит."""
+    b = cfg["blend"]
+    return {m: float(v) for m, v in b.items() if v} if isinstance(b, dict) else {m: 1.0 for m in b}
+
+
 # ----------------------------------------------------------------- ключи этапов
 def digest(obj):
     return hashlib.sha1(json.dumps(obj, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:12]
@@ -211,7 +217,7 @@ def register(cfg, res, mrec, model_recs, audit_ok):
     sizes = res["matrices"]
     new = []
     for w in [w for w in cfg["windows"] if w != "TEST"]:
-        for m in list(cfg["blend"]) + ["blend"]:
+        for m in list(blend_weights(cfg)) + ["blend"]:
             spec = cfg["models"].get(m, {})
             auc = res["blend"][w][m]
             b = base.get((cfg.get("compare_to") or "", names[m], w), "")
@@ -228,6 +234,7 @@ def register(cfg, res, mrec, model_recs, audit_ok):
                 "script": f"src/strict/pipeline.py --config {cfg['_config']}",
                 "source": f"{rel(cfg['paths']['results'])} [blend/{w}/{m}]",
                 "note": f"матрицы {mrec['key']}" + (f", {m} {model_recs[m]['key']}" if m in model_recs else "")
+                        + (f"; веса {res['blend']['weights']}" if m == "blend" and len(set(res['blend']['weights'].values())) > 1 else "")
                         + (f"; база — вариант {cfg['compare_to']}" if b else "")})
     keep = [r for r in old if r["variant"] != variant]
     with RUNS.open("w", newline="", encoding="utf-8") as fh:
@@ -253,7 +260,10 @@ def main():
     ap.add_argument("--predict", action="store_true", help="не обучать: прогнозы из сохранённых моделей готовых этапов")
     args = ap.parse_args()
     cfg = load_config(args.config, args.smoke, args.set)
-    expand = lambda s: [x for y in s.split(",") if y for x in (list(MODELS) if y == "models" else STAGES if y == "all" else [y])]
+    # all и models — только модели, входящие в смесь; модель вне смеси учится, если назвать её в --stage явно
+    in_blend = [m for m in MODELS if m in blend_weights(cfg)]
+    expand = lambda s: [x for y in s.split(",") if y for x in (
+        in_blend if y == "models" else [t for t in STAGES if t not in MODELS or t in in_blend] if y == "all" else [y])]
     stages, FORCE = expand(args.stage), set(expand(args.force))
     bad = [s for s in stages + list(FORCE) if s not in STAGES]
     assert not bad, f"неизвестные этапы {bad}"
@@ -291,7 +301,8 @@ def main():
     else:
         skipped.append(f"matrices {mkey}")
     # модели: запрошенные и недостающие для смеси
-    need = [m for m in MODELS if m in stages or ("blend" in stages and m in cfg["blend"])]
+    bw = blend_weights(cfg)
+    need = [m for m in MODELS if m in stages or ("blend" in stages and m in bw)]
     keys = {m: model_key(cfg, m, mrec) for m in need}
     recs = {m: st.done(m, keys[m][0]) for m in need}
     todo = [m for m in need if recs[m] is None]
@@ -352,14 +363,15 @@ def main():
         res["audit"] = audit_res
     if "blend" in stages:
         from . import blend
-        dirs = {m: st.root / m / keys[m][0] for m in cfg["blend"]}
-        res["blend"] = timed("blend", blend.blend, dirs, list(cfg["windows"]), cfg["paths"]["raw"], cfg["paths"]["submission"])
+        dirs = {m: st.root / m / keys[m][0] for m in bw}
+        res["blend"] = timed("blend", blend.blend, dirs, list(cfg["windows"]), cfg["paths"]["raw"], cfg["paths"]["submission"],
+                              bw if isinstance(cfg["blend"], dict) else None)
         res["timing"] = timing
     res_path.parent.mkdir(parents=True, exist_ok=True)
     res_path.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str))
     if "blend" in stages and cfg.get("register", True):
         ok = bool(audit_res) and all(v.get("ok", False) for k, v in audit_res.items() if isinstance(v, dict) and "ok" in v)
-        n = register(cfg, res, mrec, {m: recs[m] for m in cfg["blend"]}, ok)
+        n = register(cfg, res, mrec, {m: recs[m] for m in bw}, ok)
         print(f"в results/pipeline_runs.csv строк варианта {cfg['tag']}: {n}", flush=True)
     print("готово:", res_path, "| пропущены готовые этапы:", skipped or "-", "| время", json.dumps(timing), flush=True)
 
