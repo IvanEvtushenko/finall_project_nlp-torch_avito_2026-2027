@@ -358,7 +358,7 @@
    "blend": 0.6629078074174919
   },
   "submission": {
-   "path": "/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda/results/submission_strict_exp_more_seeds.csv",
+   "path": "results/submission_strict_exp_more_seeds.csv",
    "rows": 200000,
    "nan": 0,
    "same_order_as_sample": true

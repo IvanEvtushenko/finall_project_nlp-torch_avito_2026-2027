@@ -20,7 +20,7 @@ import feats8
 import geo
 import harness
 
-SRC = Path("/home/ivan/Desktop/MIPT_2026-2027_hw/final_project_team_strict/strict_compare")
+SRC = Path("../final_project_team_strict/strict_compare")
 names = json.loads((SRC / "strict_features.json").read_text())
 MOVE = ["tm_context_ctr_item_state", "tm_context_n_item_state"]      # на всякий случай считаем зависящими от меток
 LF = [c for c in names["label_free"] if c not in MOVE]

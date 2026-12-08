@@ -2,8 +2,8 @@
 # Воспроизведение итоговых вариантов папки local (из корня репозитория): кеш матриц + слои сети, kNN на 3 сидах,
 # GAM, kNN и RFF в пространстве 40 признаков LightGBM. Около 25 минут без очереди на карту.
 set -e
-cd /home/ivan/Desktop/MIPT_2026-2027_hw/final_project_eda
-P=/home/ivan/Desktop/MIPT_2026-2027_hw/final_project/.venv/bin/python
+cd "$(git rev-parse --show-toplevel)"
+P=python
 L=scratch/div/local
 export OMP_NUM_THREADS=3
 scratch/div/gpu.sh $P $L/emb.py pen 0,1,2                    # кеш npy + предпоследний слой сидов 0-2, ~1 мин

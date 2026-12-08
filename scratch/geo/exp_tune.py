@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 OUT = HERE / "out"
 RES = OUT / "tune.json"
-CACHE = Path(os.environ.get("TUNE_CACHE", "/tmp/claude-1000/s/045981335435/scratchpad/tune_cache"))
+CACHE = Path(os.environ.get("TUNE_CACHE", "/tmp/tune_cache"))
 FOLDS = ("V8", "E16", "V")
 BASE = dict(objective="binary:logistic", eval_metric="auc", tree_method="hist", device="cuda", eta=0.03, max_depth=7,
             min_child_weight=40, subsample=0.8, colsample_bytree=0.4, reg_lambda=30.0, gamma=0.0, max_bin=256, nthread=3)
