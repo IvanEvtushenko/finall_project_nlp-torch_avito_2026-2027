@@ -46,7 +46,7 @@ python -m src.strict.pipeline --config config/prod.yaml
 | Время прогноза, мс на 1000 строк на одном потоке | 331 | 71 |
 | Одно переобучение, ядро-минут | 198 | 17 |
 
-Разница в качестве меньше шума замера (около 0,0005). Файл прогноза: `results/submission_strict_prod.csv`. Замеры времени, перевод в клики и вклад каждого источника признаков лежат в [scratch/prod/](scratch/prod/): `cost.py`, `points.py`, `clicks.py`, `lofo.py`.
+Разница в качестве меньше шума замера (около 0,0005). Файл прогноза: `results/submission_strict_prod.csv`. Обученные модели этого варианта лежат в [models/prod/](models/prod/); прогноз из них без обучения: `python -m src.strict.pipeline --config config/prod.yaml --predict --models models/prod`. Замеры времени, перевод в клики и вклад каждого источника признаков лежат в [scratch/prod/](scratch/prod/): `cost.py`, `points.py`, `clicks.py`, `lofo.py`.
 
 ## Структура проекта
 
