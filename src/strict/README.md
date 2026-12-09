@@ -14,6 +14,7 @@ python -m src.strict.pipeline --config config/strict.yaml --stage lgb,blend     
 python -m src.strict.pipeline --config config/strict.yaml --force lgb             # пересчитать готовый этап
 python -m src.strict.pipeline --config config/strict.yaml --set models.lgb.seeds=[0]   # переопределить ключ конфига
 python -m src.strict.pipeline --config config/strict.yaml --predict               # без обучения: прогноз из сохранённых моделей
+python -m src.strict.pipeline --config config/strict.yaml --predict --models models/<папка>   # то же по готовым моделям из репозитория
 python -m src.strict.pipeline --config config/experiments/lgb_leaves127.yaml      # эксперимент поверх strict.yaml
 ```
 
@@ -41,6 +42,8 @@ python -m src.strict.pipeline --config config/experiments/lgb_leaves127.yaml    
 Итог прогона: файл прогноза `results/submission_strict_<тег>.csv` (200 000 строк в порядке `sample_submission.csv`) и `results/strict_<тег>.json` (AUC моделей и смеси по окнам, размеры матриц, ключи этапов, проверки правил, время). Пути по умолчанию строятся от `tag`.
 
 ## Обученные модели
+
+Готовые модели лежат в репозитории в папке `models/` (описание и контрольные суммы там же). Ключ `--predict --models <папка>` ставит их в этапы моделей без обучения: файлы `<модель>_seed<сид>.<расширение>` копируются в папку этапа, по ним считаются прогнозы окон, затем идут смесь и проверки. Признаки при этом строятся как обычно.
 
 Каждая модель каждого сида сохраняется в папке своего этапа: `data/strict/stages/<модель>/<ключ>/models/seed<сид>.<расширение>` (LightGBM `.txt`, XGBoost `.ubj`, CatBoost `.cbm`, сеть `.pt` с весами, размерами словарей и настройками). Ключи этапов итогового прогона записаны в `results/strict_s6.json`, раздел `stages`.
 
