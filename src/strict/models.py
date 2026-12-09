@@ -12,7 +12,9 @@
 из этих файлов без обучения, и run_model сразу сверяет его с прогнозом, полученным при обучении.
 """
 import json
+import shutil
 import time
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -171,6 +173,34 @@ def repredict(name, cfg, mat_dir, out_dir):
         meta.assign(p=preds[w]).to_parquet(out_dir / f"pred_{w}.parquet", index=False)
         if not np.isnan(y).any():
             geo.log(f"{name} {w} из сохранённых моделей: AUC {roc_auc_score(y, preds[w]):.5f}")
+
+
+def install_models(name, cfg, mat_dir, out_dir, src_dir):
+    """Поставить готовые модели из папки src_dir (файлы <модель>_seed<сид><расширение>, например models/final) в папку
+    этапа и посчитать по ним прогноз окон: pred_<окно>.parquet и auc.json, как после обучения (ключ --models)."""
+    spec = cfg["models"][name]
+    t0 = time.time()
+    model_dir = out_dir / "models"
+    model_dir.mkdir(parents=True, exist_ok=True)
+    for old in model_dir.iterdir():
+        old.unlink()
+    for seed in spec["seeds"]:
+        src = Path(src_dir) / f"{name}_seed{seed}{EXT[name]}"
+        assert src.exists(), f"нет файла модели {src}"
+        shutil.copyfile(src, model_file(model_dir, name, seed))
+    Xtr, _, evals = load(mat_dir, list(cfg["windows"]))
+    preds = predict_saved(name, cfg, out_dir, Xtr, evals)
+    res = {"seeds": list(spec["seeds"]), "auc": {}, "n": {}, "saved_models": sorted(f.name for f in model_dir.iterdir()),
+           "from_models": str(src_dir)}
+    for w, (_, y, meta) in evals.items():
+        meta.assign(p=preds[w]).to_parquet(out_dir / f"pred_{w}.parquet", index=False)
+        res["n"][w] = int(len(preds[w]))
+        if not np.isnan(y).any():
+            res["auc"][w] = float(roc_auc_score(y, preds[w]))
+            geo.log(f"{name} {w} из готовых моделей {src_dir}: AUC {res['auc'][w]:.5f}")
+    res["sec"] = round(time.time() - t0, 1)
+    (out_dir / "auc.json").write_text(json.dumps(res, indent=1))
+    return res
 
 
 def run_model(name, cfg, mat_dir, out_dir):
