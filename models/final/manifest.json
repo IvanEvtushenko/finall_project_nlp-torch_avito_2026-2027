@@ -1,0 +1,109 @@
+{
+ "variant": "s6",
+ "config": "config/strict.yaml",
+ "forecast": "results/submission_strict_s6.csv",
+ "stages": {
+  "nn": "9bb6208b0a88",
+  "xgb": "d203d0f6e7a8",
+  "lgb": "25025d1d5341",
+  "cat": "49a613d0afc1"
+ },
+ "auc": {
+  "V8": {
+   "nn": 0.65695,
+   "xgb": 0.65622,
+   "lgb": 0.65715,
+   "cat": 0.6552,
+   "blend": 0.65756
+  },
+  "V": {
+   "nn": 0.66203,
+   "xgb": 0.66184,
+   "lgb": 0.66229,
+   "cat": 0.66034,
+   "blend": 0.66274
+  }
+ },
+ "files": [
+  {
+   "file": "cat_seed0.cbm",
+   "bytes": 2179520,
+   "sha256": "06f5806d0ffdf990db6d27ba089d6c58548ab6b3bf9eb17a3a70d2346dc0aa20"
+  },
+  {
+   "file": "cat_seed1.cbm",
+   "bytes": 2122744,
+   "sha256": "77f55fe833c7dbc9582d2139804c9f41ae419901e1927b64e8bf1665718375b5"
+  },
+  {
+   "file": "lgb_seed0.txt",
+   "bytes": 4356562,
+   "sha256": "7a4e714a07ea2c319400ce358e4d7ced116a9410637129932fe14662552c9156"
+  },
+  {
+   "file": "lgb_seed1.txt",
+   "bytes": 4356112,
+   "sha256": "153fa7be64ca79ad07db271f4ce30b837d313919880f068707373699e498d3a0"
+  },
+  {
+   "file": "lgb_seed2.txt",
+   "bytes": 4355424,
+   "sha256": "900090ae925fdff08c842e623e7577c21a7ca6dad85768e5c5d8b17bacb2e061"
+  },
+  {
+   "file": "nn_seed0.pt",
+   "bytes": 1446120,
+   "sha256": "dbc6769f0e733bdd0be8d130ce08b77ee3a5b43fddd81cf501373478b7d75a78"
+  },
+  {
+   "file": "nn_seed1.pt",
+   "bytes": 1446120,
+   "sha256": "478665660065f094772e1e5dcc26e8e43d978e5d1a559ac1f810ab48ac5633f5"
+  },
+  {
+   "file": "nn_seed2.pt",
+   "bytes": 1446120,
+   "sha256": "40bb9d73bbe32e4880ce95e5e6cd3b08830dabd6cc61579bb714ee60193cfb46"
+  },
+  {
+   "file": "nn_seed3.pt",
+   "bytes": 1446120,
+   "sha256": "52c49f77177622a3fd6306447ef6f207843e243faffffe574f27280ab7aa6cd1"
+  },
+  {
+   "file": "nn_seed4.pt",
+   "bytes": 1446120,
+   "sha256": "dbc9b9a1e6295f933195446b6c2da6829d10faf232d5930056c5b02889e53a40"
+  },
+  {
+   "file": "nn_seed5.pt",
+   "bytes": 1446120,
+   "sha256": "610ac3c43586e9f7469072a707177f70f4c0443d276cfe83dd4df695045e7d51"
+  },
+  {
+   "file": "nn_seed6.pt",
+   "bytes": 1446120,
+   "sha256": "83c096a5c69b0954b00cdab721affa501b7657fc4f91c46677728850d2f99fd9"
+  },
+  {
+   "file": "nn_seed7.pt",
+   "bytes": 1446120,
+   "sha256": "09f97031d62cc00898dac07b3b04968d43b341cc6accabb45d1b136de6ef36e5"
+  },
+  {
+   "file": "xgb_seed0.ubj",
+   "bytes": 2309641,
+   "sha256": "87169f46dbd886b153faed590c31838fd1e65770f6d557d647afaf510a9f25f2"
+  },
+  {
+   "file": "xgb_seed1.ubj",
+   "bytes": 2309508,
+   "sha256": "d00901fad13d0f98519fc5bf33da289483c164d87d29fad0ea955c652ea92302"
+  },
+  {
+   "file": "xgb_seed2.ubj",
+   "bytes": 2324468,
+   "sha256": "857811a72f8b11928bf67a0af52a5c309e2a88f4e10d031d5ed11e2fc429c387"
+  }
+ ]
+}
