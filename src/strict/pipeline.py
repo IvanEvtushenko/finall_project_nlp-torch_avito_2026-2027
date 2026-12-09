@@ -7,6 +7,7 @@
     python -m src.strict.pipeline --config config/strict.yaml --stage lgb,blend    # только эти этапы (и недостающее до них)
     python -m src.strict.pipeline --config config/strict.yaml --force lgb      # пересчитать этап, даже если он готов
     python -m src.strict.pipeline --config config/strict.yaml --predict        # без обучения: прогноз из сохранённых моделей
+    python -m src.strict.pipeline --config config/strict.yaml --predict --models models/<папка>   # то же по моделям из репозитория
     python -m src.strict.pipeline --config config/experiments/lgb_leaves127.yaml   # эксперимент поверх strict.yaml
 
 Этапы: cache, team, matrices, lgb, xgb, nn, cat (models — все четыре), blend, audit.
@@ -15,6 +16,7 @@
 готовым, смесь считается всегда (секунды). Поменяли семейства — новый ключ у матриц и всего ниже. --force <этап>
 пересчитывает этап на месте; этапы ниже получают новый ключ и тоже пересчитываются.
 Обученные модели лежат в paths.stages/<модель>/<ключ>/models; --predict пересчитывает по ним прогнозы и смесь.
+С ключом --models модели берутся из папки репозитория (файлы <модель>_seed<сид>.<расширение>), обучение не нужно.
 Модели на карте (xgb, nn) идут отдельным процессом параллельно с lgb и cat на процессоре; lgb и cat — друг за другом.
 Каждый завершённый прогон со смесью дописывает строки в results/pipeline_runs.csv и пересобирает results/experiments.csv.
 """
@@ -258,6 +260,8 @@ def main():
     ap.add_argument("--smoke", action="store_true", help="малые модели и один обучающий блок (раздел smoke конфига)")
     ap.add_argument("--set", action="append", default=[], help="переопределить ключ: --set models.lgb.rounds=100")
     ap.add_argument("--predict", action="store_true", help="не обучать: прогнозы из сохранённых моделей готовых этапов")
+    ap.add_argument("--models", default=None, help="вместе с --predict: папка с готовыми моделями из репозитория "
+                    "(models/final); этапы моделей ставятся из неё без обучения")
     args = ap.parse_args()
     cfg = load_config(args.config, args.smoke, args.set)
     # all и models — только модели, входящие в смесь; модель вне смеси учится, если назвать её в --stage явно
@@ -307,8 +311,17 @@ def main():
     recs = {m: st.done(m, keys[m][0]) for m in need}
     todo = [m for m in need if recs[m] is None]
     skipped += [f"{m} {keys[m][0]}" for m in need if recs[m] is not None]
-    if args.predict:
-        assert not todo, f"этапы {todo} не обучены: сначала прогон без --predict"
+    assert not (args.models and not args.predict), "--models работает только вместе с --predict"
+    if args.predict and args.models:                # готовые модели из репозитория: обучение не нужно
+        from . import models as M
+        src = Path(args.models) if Path(args.models).is_absolute() else ROOT / args.models
+        for m in need:
+            t0 = time.time()
+            timed(f"models_{m}", M.install_models, m, cfg, mdir, st.dir(m, keys[m][0]), src)
+            recs[m] = st.finish(m, keys[m][0], keys[m][1], time.time() - t0)
+        todo = []
+    elif args.predict:
+        assert not todo, f"этапы {todo} не обучены: сначала прогон без --predict или с --models"
         from . import models as M
         for m in need:
             timed(f"predict_{m}", M.repredict, m, cfg, mdir, st.root / m / keys[m][0])

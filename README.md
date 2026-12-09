@@ -16,6 +16,7 @@ pip install -r src/strict/requirements.txt
 python -m src.strict.pipeline --config config/strict_team_build.yaml --smoke   # проба на малых моделях, несколько минут
 python -m src.strict.pipeline --config config/strict_team_build.yaml           # всё от сырых данных, около 30 минут
 python -m src.strict.pipeline --config config/strict_team_build.yaml --predict # прогноз из сохранённых моделей без обучения
+python -m src.strict.pipeline --config config/strict_team_build.yaml --predict --models models/final   # прогноз из моделей репозитория
 ```
 
 | Что | Где |
@@ -23,7 +24,7 @@ python -m src.strict.pipeline --config config/strict_team_build.yaml --predict #
 | Настройки: пути, признаки, блоки обучения, параметры и сиды моделей | [config/strict.yaml](config/strict.yaml), эксперименты в [config/experiments/](config/experiments/) |
 | Файл прогноза, 200 000 строк `row_id,click_probability` | [results/submission_strict_s6.csv](results/submission_strict_s6.csv) |
 | AUC моделей и смеси, проверки правил | [results/strict_s6.json](results/strict_s6.json) |
-| Обученные модели | `data/strict/stages/<модель>/<ключ>/models/`, в git не попадают |
+| Обученные модели итогового варианта, 16 файлов | [models/final/](models/final/), описание в [models/README.md](models/README.md); при своём прогоне модели пишутся в `data/strict/stages/<модель>/<ключ>/models/` |
 | Реестр экспериментов | [results/experiments.csv](results/experiments.csv), описание в [results/README.md](results/README.md) |
 | Этапы, переиспользование, проверка с чистого клона | [src/strict/README.md](src/strict/README.md) |
 
